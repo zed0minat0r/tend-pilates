@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ExerciseGym","name":"Tend Pilates","description":"Private 1:1 Pilates sessions on the reformer, Cadillac, spine corrector and mat.",
+{"@context":"https://schema.org","@type":"ExerciseGym","name":"Tend Pilates","description":"Private 1:1 Pilates sessions on the reformer, Cadillac, spine corrector and mat with Jolene Smith, Peak Pilates certified instructor.",
  "founder":{"@type":"Person","name":"Jolene Smith"},"telephone":"+1-610-316-8242","email":"hello@tendpilates.com",
  "url":"https://tendpilates.com","image":"img/hero.jpg","sameAs":["https://www.instagram.com/pilatesbyjolene/"],
  "address":{"@type":"PostalAddress","streetAddress":"156 Barton Drive","addressLocality":"Spring City","addressRegion":"PA","addressCountry":"US"},
@@ -114,6 +114,7 @@ section{padding:6.5rem 0;position:relative;overflow-x:clip}
 .hero.go .eyebrow{opacity:1;transform:none}.hero.go .lead{opacity:1;transform:none;transition-delay:.15s}.hero.go .ctas{opacity:1;transform:none;transition-delay:.25s}.hero.go .breath{opacity:1;transform:none;transition-delay:.1s}
 .hero.go h1 .w>span{transform:none}
 .hero .lead{margin-bottom:2.2rem}
+.hero .come{display:block;margin-top:1rem;font-family:var(--display);font-style:italic;font-size:1.55rem;line-height:1.2;color:var(--sage-2)}
 .hero .ctas{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center}
 @media(max-width:820px){.hero .ctas{justify-content:center;flex-direction:column;gap:1rem}}
 .hero .ghost{border:0;padding:0 .6rem;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--line-2)}
@@ -137,8 +138,8 @@ section{padding:6.5rem 0;position:relative;overflow-x:clip}
 /* ── ABOUT ── */
 .about .grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:4rem;align-items:center}
 @media(max-width:820px){.about .grid{grid-template-columns:1fr;gap:3rem}}
-.portrait{position:relative;width:min(320px,100%);justify-self:center}   /* no photo of her yet: keep the placeholder small (Matt 2026-10-24) */
-@media(max-width:820px){.portrait{width:200px}.portrait .frame{inset:10px -10px -10px 10px}.portrait .cap{font-size:.62rem;padding:.3rem .7rem;bottom:10px}}
+.portrait{position:relative;width:min(360px,100%);justify-self:center}   /* her real portrait since 2026-12-13 */
+@media(max-width:820px){.portrait{width:250px}.portrait .frame{inset:10px -10px -10px 10px}.portrait .cap{font-size:.62rem;padding:.3rem .7rem;bottom:10px}}
 .portrait .frame{position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--clay);border-radius:240px 240px 6px 6px;transition:transform 1.2s var(--ease)}
 .portrait img{position:relative;height:auto;border-radius:240px 240px 6px 6px;aspect-ratio:4/5;object-fit:cover;width:100%}
 /* one simple fade for the whole portrait: the clip-path unveil stuttered on iPhone (Matt 2026-10-24 "glitchy") */
@@ -153,6 +154,21 @@ section{padding:6.5rem 0;position:relative;overflow-x:clip}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:2.4rem;border-top:1px solid var(--line);padding-top:2rem}
 .stats b{display:block;font-family:var(--display);font-weight:300;font-size:clamp(3rem,7vw,4.4rem);line-height:1;color:var(--ink)}
 .stats span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.about p.first{font-family:var(--display);font-size:clamp(1.45rem,3.6vw,1.8rem);line-height:1.35;color:var(--ink);margin:0 0 1.2rem}
+.about .sign{margin:1.6rem 0 0;display:grid;gap:.2rem;justify-items:center}
+.about .sign i{font-family:var(--display);font-size:2rem;line-height:1;color:var(--sage-2)}
+.about .sign span{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+/* ── WHY PILATES: five quiet points, three and two ── */
+.wp{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wplist{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:2.6rem 2rem;max-width:1000px;text-align:center}
+.wplist li{grid-column:span 2;display:grid;justify-items:center;align-content:start;gap:.5rem;padding-top:1.5rem;position:relative}
+.wplist li:nth-child(4){grid-column:2/span 2}
+.wplist li::before{content:"";position:absolute;top:0;left:50%;width:44px;height:1px;background:var(--clay);transform:translateX(-50%)}
+.wplist .n{font-family:var(--display);font-style:italic;font-size:1.05rem;color:var(--clay)}
+.wplist h3{font-size:clamp(1.6rem,3.2vw,1.95rem);line-height:1.12}
+.wplist h3 i{font-style:italic;color:var(--sage-2)}
+.wplist p{margin:0;color:var(--ink-2);font-size:.98rem;max-width:19rem}
+@media(max-width:820px){.wplist{grid-template-columns:1fr;gap:2rem;max-width:84vw}.wplist li,.wplist li:nth-child(4){grid-column:auto}.wplist p{max-width:22rem}}
 .quote{font-family:var(--display);font-style:italic;font-size:1.35rem;line-height:1.45;color:var(--ink);margin:2rem 0 0;padding-left:1.2rem;border-left:2px solid var(--clay)}
 
 /* ── EQUIPMENT EXPLORER: the one interactive thing only a Pilates studio would have ── */
@@ -213,6 +229,7 @@ section{padding:6.5rem 0;position:relative;overflow-x:clip}
 #ot-embed .placeholder .cal{width:64px;height:64px;color:var(--sage-2);animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
 #ot-embed .placeholder p{margin:0;color:var(--ink-2);max-width:30rem}
+#ot-embed .sched{font-size:.86rem;color:var(--sage-2);text-underline-offset:5px;min-height:var(--tap);display:inline-flex;align-items:center}
 .book .alt{text-align:center;margin-top:1.6rem;font-size:.92rem;color:var(--ink-2)}
 
 /* ── FAQ: the animated cards from noymi-cleaning ── */
@@ -414,7 +431,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
   <div class="wrap">
     <a class="mark" href="#top">Tend <i>Pilates</i></a>
     <div class="links">
-      <a href="#about">Jolene</a><a href="#sessions">Sessions</a><a href="#why">Why private</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a href="#about">Jolene</a><a href="#pilates">Why Pilates</a><a href="#sessions">Sessions</a><a href="#why">Why private</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
       <a class="btn solid" href="#book">Book</a>
     </div>
   </div>
@@ -426,9 +443,9 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
   <div class="bg"><img src="img/hero.jpg" alt="A calm private Pilates studio with a wooden reformer in morning light" fetchpriority="high"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow">One client · one teacher</span>
-      <h1 aria-label="Private Pilates in Spring City, PA"><span class="w"><span>Private</span></span> <span class="w"><span>Pilates</span></span> <span class="w"><span><i>in Spring City,</i></span></span> <span class="w"><span>PA</span></span></h1>
-      <p class="lead">One-to-one sessions with Jolene Smith.</p>
+      <span class="eyebrow">Private Pilates · Spring City, PA</span>
+      <h1 aria-label="Breathe. Move. Feel at home in your body."><span class="w"><span>Breathe.</span></span> <span class="w"><span>Move.</span></span> <span class="w"><span><i>Feel at home</i></span></span> <span class="w"><span><i>in your body.</i></span></span></h1>
+      <p class="lead">Step into a cozy, well-equipped studio in Spring City, where every session is one-on-one and made just for you. An hour to focus, tune in and give your body the attention it deserves.<span class="come">Come as you are.</span></p>
       <div class="ctas">
         <a class="btn solid" href="#book">Book a session <span class="arr">→</span></a>
         <a class="btn ghost" href="#about">Meet Jolene</a>
@@ -446,22 +463,42 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 <!-- ═══ ABOUT ═══ -->
 <section class="about" id="about">
   <div class="wrap grid">
+    <!-- PHOTO SLOT "portrait": img/jolene.jpg. Hers (from tendpilates.com). When she sends a photo of herself
+         in the studio, save it over img/jolene.jpg and it appears here. Tall photos work best (4:5). -->
     <figure class="portrait" style="margin:0">
       <div class="frame"></div>
-      <img src="img/detail.jpg" alt="Placeholder for a portrait of Jolene Smith in her studio" width="880" height="1100" loading="lazy">
-      <figcaption class="cap"><span class="ph">Jolene's photo here</span></figcaption>
+      <img src="img/jolene.jpg" alt="Jolene Smith, owner and instructor at Tend Pilates" width="1125" height="1500" loading="lazy">
+      <figcaption class="cap">Jolene Smith</figcaption>
     </figure>
     <div class="story">
       <span class="eyebrow rv">Meet your teacher</span>
       <h2 class="rv d1">Jolene <i>Smith</i></h2>
-      <p class="first rv d1">Jolene has practiced Pilates for twenty-five years and has spent more than twenty of them teaching mindful movement. Tend is the studio she built to teach the way she believes Pilates works best: privately, attentively, one person at a time.</p>
-      <p class="rv d2">Every session starts with how you feel that day. The work is precise and unhurried, built around your body, your history and what you want it to do, never a routine pulled off a shelf.</p>
-      <p class="rv d2"><span class="ph">Jolene's own words on her teaching philosophy go here.</span></p>
+      <p class="first rv d1">I've been doing Pilates for over 25 years, and I still love it.</p>
+      <p class="rv d2">To me, Pilates is about moving well in everyday life, whether that's carrying groceries, playing with your kids or getting up off the floor with ease. Good form matters, and so does enjoying yourself.</p>
+      <p class="rv d2">I believe Pilates is for every age and every ability, and that it should be fun. As a mom and a Peak Pilates certified instructor, I keep sessions real and all about your goals.</p>
+      <p class="sign rv d2"><i>Jolene</i><span>Owner &amp; instructor · Peak Pilates certified</span></p>
       <div class="stats rv d3">
-        <div><b data-count="25">0</b><span>Years practicing Pilates</span></div>
-        <div><b data-count="20" data-plus="1">0</b><span>Years teaching movement</span></div>
+        <div><b data-count="25">25</b><span>Years practicing Pilates</span></div>
+        <div><b data-count="20" data-plus="1">20+</b><span>Years teaching mindful movement</span></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ═══ WHY PILATES: her five points from tendpilates.com ═══ -->
+<section class="wp" id="pilates">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv">What it gives you</span>
+      <h2 class="rv d1">Why <i>Pilates?</i></h2>
+    </div>
+    <ol class="wplist">
+      <li class="rv"><span class="n">01</span><h3>Strength from the <i>inside out</i></h3><p>Pilates builds deep core strength that supports everything you do.</p></li>
+      <li class="rv d1"><span class="n">02</span><h3>Move with <i>more ease</i></h3><p>It can help improve your flexibility, mobility and posture.</p></li>
+      <li class="rv d2"><span class="n">03</span><h3>Balance <i>and control</i></h3><p>Slow, precise movements help you feel steadier and more aware of your body.</p></li>
+      <li class="rv"><span class="n">04</span><h3>Mind and body <i>together</i></h3><p>Each session asks you to focus and breathe, so you leave feeling calmer.</p></li>
+      <li class="rv d1"><span class="n">05</span><h3>For <i>every body</i></h3><p>Low-impact and adaptable for any age or ability.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -483,14 +520,16 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 
 
 <!-- ═══ INSIDE THE STUDIO: a slow, endless drift of photographs ═══ -->
+<!-- PHOTO SLOTS "studio row": six photos. cadillac, reformer, chair and circle are HERS (from tendpilates.com);
+     window.jpg and mat.jpg are still placeholders. To swap any one, save the new photo over the same file name in img/. -->
 <div class="drift" aria-label="Inside the studio">
   <div class="dt" id="drift">
-    <img src="img/window.jpg" alt="Morning light through linen curtains in the studio">
-    <img src="img/springs.jpg" alt="The springs at the end of a reformer carriage">
-    <img src="img/props.jpg" alt="A magic circle, soft balls and a foam roller on an oak shelf">
-    <img src="img/cadillac.jpg" alt="The Cadillac trapeze table">
-    <img src="img/corner.jpg" alt="A quiet corner of the studio with eucalyptus">
+    <img src="img/cadillac.jpg" alt="The Cadillac at Tend Pilates" style="object-position:50% 30%">
+    <img src="img/window.jpg" alt="Morning light through linen curtains">
+    <img src="img/reformer.jpg" alt="The springs under the reformer carriage at Tend Pilates" style="object-position:62% 50%">
+    <img src="img/chair.jpg" alt="The Pilates chair at Tend Pilates">
     <img src="img/mat.jpg" alt="A mat and magic circle in the sun">
+    <img src="img/circle.jpg" alt="A magic circle resting on the Cadillac at Tend Pilates" style="object-position:50% 62%">
   </div>
 </div>
 
@@ -507,7 +546,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
       <div class="step"><div class="dot">1</div><div><h3>A conversation first</h3><p>We talk about your goals, any injuries or past surgeries, and how your body feels day to day.</p></div></div>
       <div class="step"><div class="dot">2</div><div><h3>Movement assessment</h3><p>A few simple movements show how you breathe, stand and move, so the work starts where you are.</p></div></div>
       <div class="step"><div class="dot">3</div><div><h3>Meet the equipment</h3><p>You try the reformer and the other apparatus with Jolene guiding every spring setting and position.</p></div></div>
-      <div class="step"><div class="dot">4</div><div><h3>A plan that is yours</h3><p>You leave with a sense of what your sessions will focus on and how often to come. <span class="ph">Session length and pricing to confirm</span></p></div></div>
+      <div class="step"><div class="dot">4</div><div><h3>A plan that is yours</h3><p>You leave with a sense of what your sessions will focus on and how often to come.</p></div></div>
     </div>
   </div>
 </section>
@@ -552,8 +591,9 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
         <div class="placeholder">
           <svg class="cal" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="12" width="48" height="44" rx="6"/><line x1="8" y1="24" x2="56" y2="24"/><line x1="20" y1="6" x2="20" y2="16"/><line x1="44" y1="6" x2="44" y2="16"/><circle cx="32" cy="40" r="6"/></svg>
           <h3 style="font-size:1.7rem">Online booking</h3>
-          <p><span class="ph">Jolene's OfferingTree schedule appears here</span> with live availability, packages and appointments.</p>
-          <a class="btn solid" id="otBtn" href="#" target="_blank" rel="noopener">Book on OfferingTree <span class="arr">→</span></a>
+          <p>Booking opens on Jolene's OfferingTree page, where you can see her open times and reserve your session.</p>
+          <a class="btn solid" id="otBtn" href="#" target="_blank" rel="noopener">Book a session <span class="arr">→</span></a>
+          <a class="sched" id="otSched" href="#" target="_blank" rel="noopener">See the full schedule</a>
         </div>
       </div>
       <!-- ▲▲ end of embed area ▲▲ -->
@@ -579,7 +619,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
     </aside>
     <div class="faqs">
       <details class="faq rv"><summary><span class="fn">01</span><span class="fq">What should I wear?</span><span class="fx" aria-hidden="true"></span></summary><div class="ans"><div class="ans-in"><p>Comfortable, fitted clothing you can move in, so Jolene can see your alignment.</p><ul><li>Leggings or fitted shorts and a fitted top</li><li>Grip socks or bare feet</li><li>Skip loose layers that can catch on the equipment</li></ul></div></div></details>
-      <details class="faq rv"><summary><span class="fn">02</span><span class="fq">Where is the studio, and where do I park?</span><span class="fx" aria-hidden="true"></span></summary><div class="ans"><div class="ans-in"><p>156 Barton Drive, Spring City, PA, a short drive from Phoenixville and Royersford.</p><ul><li><span class="ph">Parking details to confirm</span></li></ul></div></div></details>
+      <details class="faq rv"><summary><span class="fn">02</span><span class="fq">Where is the studio?</span><span class="fx" aria-hidden="true"></span></summary><div class="ans"><div class="ans-in"><p>156 Barton Drive, Spring City, PA, a short drive from Phoenixville and Royersford.</p><ul><li>Minutes from Phoenixville and Royersford</li><li>Text or call Jolene at 610-316-8242 if you would like directions</li></ul></div></div></details>
       <details class="faq rv"><summary><span class="fn">03</span><span class="fq">Do I need any Pilates experience?</span><span class="fx" aria-hidden="true"></span></summary><div class="ans"><div class="ans-in"><p>None at all. Because every session is private, it starts exactly where you are.</p><ul><li>Complete beginners welcome</li><li>Experienced students go further, at their own pace</li></ul></div></div></details>
       <details class="faq rv"><summary><span class="fn">04</span><span class="fq">Can I come if I have an injury?</span><span class="fx" aria-hidden="true"></span></summary><div class="ans"><div class="ans-in"><p>Yes. Your first session starts with a conversation about past injuries and current limits, and the work is shaped around them.</p><ul><li>Tell Jolene about any surgeries or conditions beforehand</li><li>If you are under a doctor's care, check with them first</li></ul></div></div></details>
     </div>
@@ -621,7 +661,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
   <div class="fgrid">
     <div class="fcol fbrand">
       <p class="mark">Tend <i>Pilates</i></p>
-      <p>Private 1:1 Pilates with Jolene Smith: reformer, Cadillac, spine corrector and mat, one client at a time. 25 years of practice, 20+ years teaching mindful movement.</p>
+      <p>Private 1:1 Pilates with Jolene Smith: reformer, Cadillac, spine corrector and mat, one client at a time. Over 25 years of practice, 20+ years teaching mindful movement. Peak Pilates certified.</p>
     </div>
     <div class="fcol">
       <span class="fh">Studio</span>
@@ -634,23 +674,28 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
     </div>
     <div class="fcol">
       <span class="fh">Explore</span>
-      <p class="flinks"><a href="#about">Meet Jolene</a><a href="#sessions">Sessions</a><a href="#why">Why private</a><a href="#book">Book a session</a></p>
+      <p class="flinks"><a href="#about">Meet Jolene</a><a href="#pilates">Why Pilates</a><a href="#sessions">Sessions</a><a href="#why">Why private</a><a href="#book">Book a session</a></p>
     </div>
   </div>
   <p class="fine">© <span id="yr"></span> Tend Pilates · Private Pilates in Spring City, PA</p>
 </footer>
 
 <script>
-/* ONE-LINE BOOKING SWAP: put Jolene's OfferingTree page link here and the fallback button uses it.
-   To embed the live schedule, paste her OfferingTree snippet inside <div id="ot-embed"> above. */
-const OFFERINGTREE_URL = "";
+/* BOOKING: Jolene's own OfferingTree links (the same ones her Book a Session buttons use on tendpilates.com).
+   If tendpilates.com is ever pointed at THIS site, these two links must change to her offeringtree.com address.
+   To embed the live schedule instead, paste her OfferingTree snippet inside <div id="ot-embed"> above. */
+const OFFERINGTREE_URL = "https://www.tendpilates.com/offerings/private-pilates-session";
+const OFFERINGTREE_SCHEDULE = "https://www.tendpilates.com/schedule";
 
-/* Equipment explorer content. Photos are placeholders (img/CREDITS.md); swap in hers with the same file names. */
+/* Equipment explorer content.
+   PHOTO SLOTS: reformer.jpg and cadillac.jpg are HERS (from tendpilates.com). spine.jpg and mat.jpg are still
+   placeholders: save her photo over the same file name in img/ and it appears. "pos" picks which part of a
+   photo shows in the square frame (left-right%, top-bottom%); delete it for a new photo that is already square. */
 const EQUIP = [
-  {k:"Reformer", img:"img/reformer.jpg", alt:"A Pilates reformer session in a bright studio", kicker:"The heart of the studio",
+  {k:"Reformer", img:"img/reformer.jpg", pos:"62% 50%", alt:"The carriage and springs of the reformer at Tend Pilates", kicker:"The heart of the studio",
    p:"A sliding carriage on springs. The resistance can be made lighter or heavier for every exercise, so it supports a beginner and challenges an athlete on the same machine.",
    good:["Full-body strength","Core control","Alignment","Low impact"]},
-  {k:"Cadillac", img:"img/cadillac.jpg", alt:"A Pilates Cadillac trapeze table in a calm studio", kicker:"Support and stretch",
+  {k:"Cadillac", img:"img/cadillac.jpg", pos:"50% 33%", alt:"The Cadillac at Tend Pilates, with its trapeze and push-through bar", kicker:"Support and stretch",
    p:"A raised table inside a frame of bars and springs. It can assist a movement you are not ready to do alone, or add resistance when you are, which makes it a favourite for rehab and deep stretching.",
    good:["Mobility","Spinal articulation","Rehab friendly","Flexibility"]},
   {k:"Spine corrector", img:"img/spine.jpg", alt:"A padded Pilates spine corrector on a wood floor", kicker:"Shape for the spine",
@@ -670,6 +715,7 @@ const EQUIP = [
 
   // booking fallback button
   const b=document.getElementById("otBtn");
+  const sc=document.getElementById("otSched"); if(OFFERINGTREE_SCHEDULE) sc.href=OFFERINGTREE_SCHEDULE; else sc.remove();
   if(OFFERINGTREE_URL){ b.href=OFFERINGTREE_URL; } else { b.href="tel:+16103168242"; b.removeAttribute("target"); b.innerHTML='Call to book <span class="arr">→</span>'; }
 
   // reveal on scroll
@@ -688,10 +734,10 @@ const EQUIP = [
   // count-up stats
   const co=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting) return; co.unobserve(e.target);
-    const el=e.target, to=+el.dataset.count, plus=el.dataset.plus?"+":"", t0=performance.now();
-    const step=t=>{ const k=Math.min(1,(t-t0)/1800), v=Math.round(to*(1-Math.pow(1-k,3))); el.textContent=v+(k===1?plus:""); if(k<1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  }),{threshold:.6});
+    const el=e.target, to=+el.dataset.count, plus=el.dataset.plus?"+":"", end=to+plus; let t0=0;
+    const step=t=>{ if(!t0) t0=t; const k=Math.min(1,(t-t0)/1400), v=Math.round(to*(1-Math.pow(1-k,3))); el.textContent=k===1?end:v; if(k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); setTimeout(()=>{ el.textContent=end; },2200);   // whatever happens, it lands on the real number
+  }),{threshold:.2});
   document.querySelectorAll("[data-count]").forEach(el=>co.observe(el));
 
   // breathing word follows the circle (8s cycle)
@@ -702,7 +748,7 @@ const EQUIP = [
   // equipment explorer
   const tabs=document.getElementById("tabs"), pics=document.getElementById("pics"), txt=document.getElementById("txt"), num=document.getElementById("num");
   EQUIP.forEach((e,i)=>{
-    const im=new Image(); im.src=e.img; im.alt=e.alt; im.loading="lazy"; pics.appendChild(im);
+    const im=new Image(); im.src=e.img; im.alt=e.alt; im.loading="lazy"; if(e.pos) im.style.objectPosition=e.pos; pics.appendChild(im);
     const bt=document.createElement("button"); bt.type="button"; bt.role="tab"; bt.textContent=e.k; bt.addEventListener("click",()=>{show(i);hold=Date.now()}); tabs.appendChild(bt);
   });
   let cur=-1, hold=0;
