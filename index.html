@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F6F1EA">
 <meta property="og:title" content="Tend Pilates · Private Pilates in Spring City, PA">
 <meta property="og:description" content="Private 1:1 Pilates with Jolene Smith. Reformer, Cadillac, spine corrector and mat.">
-<meta property="og:image" content="img/hero.jpg">
+<meta property="og:image" content="img/jolene.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237E8C6F'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='32' text-anchor='middle' fill='%23F6F1EA'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -68,7 +68,10 @@ section{padding:6.5rem 0;position:relative;overflow-x:clip}
 /* ── SPLASH: full-bleed photograph, wordmark reversed out, a line that draws, then it lifts away ── */
 .splash{position:fixed;inset:0;z-index:90;display:grid;place-items:center;color:#fff;text-align:center;overflow:hidden;transition:opacity 2.2s var(--soft),filter 2.2s var(--soft)}
 .splash .sin{transition:opacity 1.2s var(--soft),transform 2.2s var(--soft)}
-.splash img{transition:transform 2.4s var(--soft)}
+.splash img,.splash video{transition:transform 2.4s var(--soft)}
+.splash video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.splash.out video{transform:scale(1.02)}
+.hero .bg video{width:100%;height:100%;object-fit:cover;display:block}
 .splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:kb 14s ease-out forwards}
 .splash::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,32,26,.35),rgba(30,32,26,.65))}
 .splash .sin{position:relative;z-index:1;display:grid;justify-items:center;gap:1.1rem;padding:0 24px}
@@ -346,7 +349,7 @@ footer .fine{margin-top:2rem;font-size:.75rem;opacity:.6}
 .hero .breath{position:absolute;left:50%;top:50%;width:min(560px,90vw);transform:translate(-50%,-50%)!important;z-index:-1;opacity:.55}
 .hero.go .breath{opacity:.55}
 .hero .breath .word{display:none}
-.hero::before{background:radial-gradient(ellipse at center,rgba(246,241,234,.94) 0%,rgba(246,241,234,.84) 55%,rgba(246,241,234,.55) 100%)!important}
+.hero::before{background:radial-gradient(ellipse at center,rgba(246,241,234,.9) 0%,rgba(246,241,234,.76) 55%,rgba(246,241,234,.38) 100%)!important}
 @media(min-width:821px){.hero .breath{display:grid}}
 .eyebrow{justify-content:center}
 .about .grid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2.6rem;max-width:760px}
@@ -418,7 +421,9 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 
 <!-- ═══ SPLASH ═══ -->
 <div class="splash" id="splash" role="dialog" aria-label="Tend Pilates">
-  <img src="img/hero.jpg" alt="" aria-hidden="true">
+  <!-- FOOTAGE SLOT: vid/light.mp4 (phone) and vid/light-w.mp4 (wide). Calm stock clip of light through sheer
+       curtains (Pexels 40417711, free licence). Replace both files with a slow clip of HER studio when she has one. -->
+  <video class="bgv" muted loop playsinline autoplay preload="auto" poster="img/light.jpg" aria-hidden="true"></video>
   <div class="sin">
     <div class="wm" aria-hidden="true"><span>T</span><span>e</span><span>n</span><span>d</span></div>
     <div class="rule"></div>
@@ -440,7 +445,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 <main id="top">
 <!-- ═══ HERO ═══ -->
 <header class="hero" id="hero">
-  <div class="bg"><img src="img/hero.jpg" alt="A calm private Pilates studio with a wooden reformer in morning light" fetchpriority="high"></div>
+  <div class="bg"><video class="bgv" muted loop playsinline autoplay preload="auto" poster="img/light.jpg" aria-label="Morning light moving through sheer curtains"></video></div>
   <div class="wrap">
     <div>
       <span class="eyebrow">Private Pilates · Spring City, PA</span>
@@ -707,6 +712,8 @@ const EQUIP = [
 ];
 
 (()=>{
+  // background footage: the tall cut on phones, the wide cut on bigger screens. Never gated on reduced motion.
+  document.querySelectorAll("video.bgv").forEach(v=>{ v.muted=true; v.src=innerWidth<innerHeight*1.1?"vid/light.mp4":"vid/light-w.mp4"; const go=()=>v.play().catch(()=>{}); go(); addEventListener("touchstart",go,{once:true,passive:true}); addEventListener("click",go,{once:true}); });
   const splash=document.getElementById("splash");
   const enter=()=>{ splash.classList.add("out"); document.body.classList.remove("locked"); setTimeout(()=>document.getElementById("hero").classList.add("go"),700); setTimeout(()=>splash.remove(),2600); };
   document.getElementById("enter").addEventListener("click",enter);
