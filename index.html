@@ -255,21 +255,23 @@ section{padding:6.5rem 0;position:relative;overflow-x:clip}
 
 /* ── ABOUT, livelier (Matt 2026-12-14: "much more dynamic and interesting"): three of her photos drifting at different
    speeds, a slowly turning badge, and her first line lighting up word by word as it scrolls into view ── */
-.ab-pics{position:relative;width:min(84vw,400px);aspect-ratio:4/4.9;justify-self:center;margin:0 auto}
-.ab-pics .portrait{position:absolute;left:13%;top:4%;width:74%;opacity:1;transform:none}
-.ab-pics .portrait img{box-shadow:0 30px 60px -34px rgba(47,52,42,.55)}
-.ab-pics [data-par]{will-change:transform;transition:none}
-.ab-p2,.ab-p3{position:absolute;object-fit:cover;border:5px solid var(--paper);box-shadow:0 18px 40px -22px rgba(47,52,42,.6)}
-.ab-p2{left:-3%;bottom:3%;width:36%;aspect-ratio:4/5;border-radius:16px}
-.ab-p3{right:-2%;top:0;width:28%;aspect-ratio:1;border-radius:50%}
-.ab-badge{position:absolute;right:1%;bottom:9%;width:27%;filter:drop-shadow(0 12px 18px rgba(47,52,42,.25))}
-.ab-badge .spin{transform-origin:60px 60px;animation:abspin 26s linear infinite}
-@keyframes abspin{to{transform:rotate(360deg)}}
+.ab-pics{position:relative;width:min(84vw,420px);height:min(62svh,520px);margin:0 auto;justify-self:center;border-radius:26px;overflow:hidden;background:var(--deep);box-shadow:0 34px 60px -38px rgba(47,52,42,.65)}
+.ab-pics img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:50% 38%;will-change:transform}
+.ab-pics::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,32,26,0) 48%,rgba(30,32,26,.55) 74%,rgba(30,32,26,.9) 100%)}
+.ab-pics figcaption{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 1.2rem 1.5rem;display:grid;justify-items:center;gap:.35rem;text-align:center;color:#fff}
+.ab-pics figcaption span{font-size:.64rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;opacity:.9}
+.ab-pics figcaption b{font-family:var(--display);font-weight:300;font-size:clamp(2.3rem,9vw,3rem);line-height:1;letter-spacing:-.02em}
+.ab-pics figcaption b i{font-style:italic;color:#E9EDDF}
+.ab-pics figcaption small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.82}
+.about .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.about .grid.ab{gap:1.8rem}
+.about .sign{margin-top:1rem}
+.about .stats{margin-top:1.6rem;padding-top:1.4rem}
 .about p.first.lit{font-size:clamp(1.7rem,5.4vw,2.5rem);line-height:1.2;margin:.2rem 0 1.5rem;text-wrap:balance}
 .about p.first.lit .wd{opacity:.2;transition:opacity .5s ease}
 .about p.first.lit .wd.on{opacity:1}
 .about p.first.lit .wd.hl{font-style:italic;color:var(--sage-2)}
-@media(min-width:960px){.about .grid.ab{grid-template-columns:.9fr 1.1fr;max-width:1060px;gap:4.5rem;align-items:center}.ab-pics{width:min(100%,440px)}}
+@media(min-width:960px){.about .grid.ab{grid-template-columns:.9fr 1.1fr;max-width:1060px;gap:4.5rem;align-items:center}.ab-pics{width:min(100%,440px);height:min(72vh,580px)}}
 /* why private: a quiet side-by-side instead of icon cards (Matt 2026-12-13: sections "look extremely AI generated") */
 .vs{max-width:900px;margin:0 auto;background:rgba(255,253,249,.72);border:1px solid rgba(95,108,82,.16);border-radius:26px;padding:.4rem clamp(1.2rem,4vw,2.8rem)}
 .vs-head,.vs-row{display:grid;grid-template-columns:1fr 1.3fr;gap:2rem;align-items:center;text-align:center}
@@ -527,29 +529,18 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 <!-- ═══ ABOUT ═══ -->
 <section class="about" id="about">
   <div class="wrap grid ab">
-    <!-- PHOTO SLOTS: img/jolene.jpg (portrait), img/cadillac.jpg and img/circle.jpg (the two small studio photos). All HERS.
-         When she sends a photo of herself in the studio, save it over img/jolene.jpg. The three photos drift at
-         different speeds as the page scrolls, and the badge turns slowly. -->
-    <div class="ab-pics">
-      <figure class="portrait" style="margin:0" data-par="-.05">
-        <div class="frame"></div>
-        <img src="img/jolene.jpg" alt="Jolene Smith, owner and instructor at Tend Pilates" width="1125" height="1500" loading="lazy">
-        <figcaption class="cap">Jolene Smith</figcaption>
-      </figure>
-      <img class="ab-p2" data-par=".1" src="img/cadillac.jpg" alt="The Cadillac in Jolene's studio" loading="lazy" style="object-position:50% 30%">
-      <img class="ab-p3" data-par="-.13" src="img/circle.jpg" alt="A magic circle in Jolene's studio" loading="lazy" style="object-position:50% 60%">
-      <svg class="ab-badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="abc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
-        <circle cx="60" cy="60" r="59" fill="#FFFDF9"/><circle cx="60" cy="60" r="30" fill="none" stroke="#B9835F" stroke-width=".8"/>
-        <g class="spin"><text font-family="DM Sans,sans-serif" font-size="8.6" font-weight="600" letter-spacing="2.3" fill="#5F6C52"><textPath href="#abc">PEAK PILATES CERTIFIED · 25 YEARS OF PRACTICE · </textPath></text></g>
-        <text x="60" y="66" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="20" fill="#5F6C52">25</text></svg>
-    </div>
+    <!-- PHOTO SLOT: img/jolene.jpg. Hers. When she sends a photo of herself in the studio, save it over this file.
+         One clean card: the photo drifts slowly inside its frame as the page scrolls, her name sits on it. -->
+    <figure class="ab-pics">
+      <img data-par="-.07" src="img/jolene.jpg" alt="Jolene Smith, owner and instructor at Tend Pilates" width="1125" height="1500" loading="lazy">
+      <figcaption><span>Meet your teacher</span><b>Jolene <i>Smith</i></b><small>Owner &amp; instructor · Peak Pilates certified</small></figcaption>
+    </figure>
     <div class="story">
-      <span class="eyebrow rv">Meet your teacher</span>
-      <h2 class="rv d1">Jolene <i>Smith</i></h2>
+      <h2 class="sr">Jolene Smith</h2>
       <p class="first lit" id="abq">I've been doing Pilates for over 25 years, and I still love it.</p>
       <p class="rv d1">To me, Pilates is about moving well in everyday life, whether that's carrying groceries, playing with your kids or getting up off the floor with ease. Good form matters, and so does enjoying yourself.</p>
       <p class="rv d2">I believe Pilates is for every age and every ability, and that it should be fun. As a mom and a Peak Pilates certified instructor, I keep sessions real and all about your goals.</p>
-      <p class="sign rv d2"><i>Jolene</i><span>Owner &amp; instructor · Peak Pilates certified</span></p>
+      <p class="sign rv d2"><i>Jolene</i></p>
       <div class="stats rv d3">
         <div><b data-count="25">25</b><span>Years practicing Pilates</span></div>
         <div><b data-count="20" data-plus="1">20+</b><span>Years teaching mindful movement</span></div>
