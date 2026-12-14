@@ -15,7 +15,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ExerciseGym","name":"Tend Pilates","description":"Private 1:1 Pilates sessions on the reformer, Cadillac, spine corrector and mat with Jolene Smith, Peak Pilates certified instructor.",
  "founder":{"@type":"Person","name":"Jolene Smith"},"telephone":"+1-610-316-8242","email":"hello@tendpilates.com",
- "url":"https://tendpilates.com","image":"img/hero.jpg","sameAs":["https://www.instagram.com/pilatesbyjolene/"],
+ "url":"https://tendpilates.com","image":"img/jolene.jpg","sameAs":["https://www.instagram.com/pilatesbyjolene/"],
  "address":{"@type":"PostalAddress","streetAddress":"156 Barton Drive","addressLocality":"Spring City","addressRegion":"PA","addressCountry":"US"},
  "areaServed":["Spring City, PA","Phoenixville, PA","Royersford, PA","Pottstown, PA"]}
 </script>
@@ -242,6 +242,18 @@ section{padding:6.5rem 0;position:relative;overflow-x:clip}
 .card p{margin:0;font-size:.95rem;color:var(--ink-2)}
 .card .n{position:absolute;right:18px;top:10px;font-family:var(--display);font-size:2.6rem;color:rgba(95,108,82,.14)}
 
+/* why private: a quiet side-by-side instead of icon cards (Matt 2026-12-13: sections "look extremely AI generated") */
+.vs{max-width:900px;margin:0 auto;background:rgba(255,253,249,.72);border:1px solid rgba(95,108,82,.16);border-radius:26px;padding:.4rem clamp(1.2rem,4vw,2.8rem)}
+.vs-head,.vs-row{display:grid;grid-template-columns:1fr 1.3fr;gap:2rem;align-items:center;text-align:center}
+.vs-head{padding:1.3rem 0 1rem;font-size:.66rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+.vs-head span:last-child{color:var(--sage-2)}
+.vs-row{padding:1.3rem 0;border-top:1px solid rgba(95,108,82,.18)}
+.vs .them{margin:0;color:var(--faint);font-size:.98rem;line-height:1.45}
+.vs .us{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(1.45rem,2.7vw,1.85rem);line-height:1.2;color:var(--ink)}
+.vs .us i{font-style:italic;color:var(--sage-2)}
+@media(max-width:700px){.vs{max-width:84vw;padding:.2rem 1.1rem}.vs-head{display:none}.vs-row{grid-template-columns:1fr;gap:.5rem;padding:1.4rem 0}.vs-row:first-of-type{border-top:0}
+  .vs .them::before,.vs .us::before{display:block;font-family:var(--body);font-style:normal;font-size:.58rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;margin-bottom:.25rem}
+  .vs .them::before{content:"In a group class"}.vs .us::before{content:"Here, with Jolene";color:var(--sage-2)}.vs .them{font-size:.92rem}}
 /* ── BOOK ── */
 .book .box{max-width:880px;margin:0 auto;border-radius:26px;background:var(--card);border:1px solid var(--line);padding:clamp(1.4rem,4vw,2.6rem);box-shadow:0 30px 60px -40px rgba(47,52,42,.45)}
 #ot-embed{min-height:340px;border-radius:8px;display:grid}
@@ -250,6 +262,7 @@ section{padding:6.5rem 0;position:relative;overflow-x:clip}
 #ot-embed .placeholder .cal{width:64px;height:64px;color:var(--sage-2);animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
 #ot-embed .placeholder p{margin:0;color:var(--ink-2);max-width:30rem}
+#ot-embed .placeholder{border:0;background:none;padding:1.6rem 1rem}
 #ot-embed .sched{font-size:.86rem;color:var(--sage-2);text-underline-offset:5px;min-height:var(--tap);display:inline-flex;align-items:center}
 .book .alt{text-align:center;margin-top:1.6rem;font-size:.92rem;color:var(--ink-2)}
 
@@ -559,15 +572,13 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 
 
 <!-- ═══ INSIDE THE STUDIO: a slow, endless drift of photographs ═══ -->
-<!-- PHOTO SLOTS "studio row": six photos. cadillac, reformer, chair and circle are HERS (from tendpilates.com);
-     window.jpg and mat.jpg are still placeholders. To swap any one, save the new photo over the same file name in img/. -->
+<!-- PHOTO SLOTS "studio row": four photos, all HERS (from tendpilates.com). Add more by adding <img> lines here;
+     to swap one, save the new photo over the same file name in img/. -->
 <div class="drift" aria-label="Inside the studio">
   <div class="dt" id="drift">
     <img src="img/cadillac.jpg" alt="The Cadillac at Tend Pilates" style="object-position:50% 30%">
-    <img src="img/window.jpg" alt="Morning light through linen curtains">
     <img src="img/reformer.jpg" alt="The springs under the reformer carriage at Tend Pilates" style="object-position:62% 50%">
     <img src="img/chair.jpg" alt="The Pilates chair at Tend Pilates">
-    <img src="img/mat.jpg" alt="A mat and magic circle in the sun">
     <img src="img/circle.jpg" alt="A magic circle resting on the Cadillac at Tend Pilates" style="object-position:50% 62%">
   </div>
 </div>
@@ -592,7 +603,8 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 
 <!-- ═══ QUOTE BAND ═══ -->
 <section class="band">
-  <img class="bandimg" src="img/window.jpg" alt="" aria-hidden="true" loading="lazy">
+  <!-- PHOTO SLOT: her own photo (magic circle on the Cadillac) -->
+  <img class="bandimg" src="img/circle.jpg" alt="" aria-hidden="true" loading="lazy" style="object-position:50% 58%">
   <div class="wrap">
     <blockquote class="rv">“Contrology is complete coordination of <i>body, mind, and spirit.</i>”</blockquote>
     <p class="rv d1">Joseph Pilates</p>
@@ -607,11 +619,12 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
       <h2 class="rv d1">Nothing is <i>generic</i> here</h2>
       <p class="lead rv d2">No group class, no one to keep up with. Every minute is built around you.</p>
     </div>
-    <div class="cards">
-      <div class="card rv"><span class="n">01</span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="24" cy="16" r="7"/><path d="M10 42c2-9 8-13 14-13s12 4 14 13"/></svg><h3>Undivided attention</h3><p>Jolene watches every repetition and adjusts in the moment. Nothing goes unnoticed.</p></div>
-      <div class="card rv d1"><span class="n">02</span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/></svg><h3>Your own pace</h3><p>Move as slowly or as challengingly as your body asks for that day.</p></div>
-      <div class="card rv d2"><span class="n">03</span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 41s-14-8.5-14-19a8 8 0 0 1 14-5.3A8 8 0 0 1 38 22c0 10.5-14 19-14 19z"/></svg><h3>Injury aware</h3><p>Sessions are shaped around old injuries and current limits, not in spite of them.</p></div>
-      <div class="card rv d3"><span class="n">04</span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 34c6-1 9-6 9-12s3-12 7-12 7 6 7 12 3 11 9 12"/><line x1="6" y1="40" x2="42" y2="40"/></svg><h3>Real progress</h3><p>Each session builds on the last, so you can feel the difference week to week.</p></div>
+    <div class="vs rv">
+      <div class="vs-head" aria-hidden="true"><span>In a group class</span><span>Here, with Jolene</span></div>
+      <div class="vs-row"><p class="them">One teacher watching a whole room</p><p class="us">One teacher watching <i>only you</i></p></div>
+      <div class="vs-row"><p class="them">You keep up with the class</p><p class="us">The session keeps pace <i>with you</i></p></div>
+      <div class="vs-row"><p class="them">You work around an old injury on your own</p><p class="us">The work is shaped <i>around it</i></p></div>
+      <div class="vs-row"><p class="them">The same routine for everyone</p><p class="us">Each session builds on <i>your last one</i></p></div>
     </div>
   </div>
 </section>
@@ -649,7 +662,8 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
     </div>
     <div class="faqgrid">
     <aside class="faqside rv">
-      <img src="img/props.jpg" alt="Pilates props on an oak shelf in the studio" loading="lazy">
+      <!-- PHOTO SLOT: her own photo (the reformer) -->
+      <img src="img/reformer.jpg" alt="The reformer at Tend Pilates" loading="lazy">
       <div class="note">
         <p class="nq">Still wondering about something? Ask before your first session.</p>
         <p class="nby">Jolene answers texts directly</p>
@@ -675,7 +689,8 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
       <h2 class="rv d1">Come <i>see</i> us</h2>
     </div>
     <div class="postcard rv">
-      <img src="img/first.jpg" alt="A quiet corner of the Tend Pilates studio" loading="lazy">
+      <!-- PHOTO SLOT: her own photo (the Cadillac in her studio) -->
+      <img src="img/cadillac.jpg" alt="The Cadillac in the Tend Pilates studio" loading="lazy" style="object-position:50% 28%">
       <div class="pc-in">
         <span class="pc-k">The studio</span>
         <p class="pc-addr">156 Barton Drive<br><i>Spring City, PA</i></p>
@@ -727,8 +742,8 @@ const OFFERINGTREE_URL = "https://www.tendpilates.com/offerings/private-pilates-
 const OFFERINGTREE_SCHEDULE = "https://www.tendpilates.com/schedule";
 
 /* Equipment explorer content.
-   PHOTO SLOTS: reformer.jpg and cadillac.jpg are HERS (from tendpilates.com). spine.jpg and mat.jpg are still
-   placeholders: save her photo over the same file name in img/ and it appears. "pos" picks which part of a
+   PHOTO SLOTS: reformer.jpg and cadillac.jpg are HERS (from tendpilates.com). spine.jpg and mat.jpg are real
+   STOCK photos (Pexels, not her studio): save her photo over the same file name in img/ and it appears. "pos" picks which part of a
    photo shows in the square frame (left-right%, top-bottom%); delete it for a new photo that is already square. */
 const EQUIP = [
   {k:"Reformer", img:"img/reformer.jpg", pos:"62% 50%", alt:"The carriage and springs of the reformer at Tend Pilates", kicker:"The heart of the studio",
@@ -737,10 +752,10 @@ const EQUIP = [
   {k:"Cadillac", img:"img/cadillac.jpg", pos:"50% 33%", alt:"The Cadillac at Tend Pilates, with its trapeze and push-through bar", kicker:"Support and stretch",
    p:"A raised table inside a frame of bars and springs. It can assist a movement you are not ready to do alone, or add resistance when you are, which makes it a favourite for rehab and deep stretching.",
    good:["Mobility","Spinal articulation","Rehab friendly","Flexibility"]},
-  {k:"Spine corrector", img:"img/spine.jpg", alt:"A padded Pilates spine corrector on a wood floor", kicker:"Shape for the spine",
+  {k:"Spine corrector", img:"img/spine.jpg", pos:"16% 50%", alt:"A side bend over a Pilates spine corrector", kicker:"Shape for the spine",
    p:"A curved, padded arc that supports the back through extension and side bending. It opens the chest, frees the spine and strengthens the muscles that hold good posture.",
    good:["Posture","Back extension","Chest opening","Core"]},
-  {k:"Mat", img:"img/mat.jpg", alt:"A Pilates mat with a magic circle ring in a sunlit studio", kicker:"Where it all began",
+  {k:"Mat", img:"img/mat.jpg", pos:"45% 50%", alt:"A Pilates teaser on the mat", kicker:"Where it all began",
    p:"The original Pilates work, using only your body and a few small props. Mat sessions build the control and awareness everything else is built on, and give you exercises to take home.",
    good:["Foundations","Body awareness","Home practice","Breath"]},
 ];
@@ -764,8 +779,8 @@ const EQUIP = [
   document.querySelectorAll(".rv,.portrait,.card,.postcard").forEach(el=>io.observe(el));
 
   // drift: duplicate the row so the loop has no seam
-  const dt=document.getElementById("drift"); dt.innerHTML+=dt.innerHTML;
-  [...dt.querySelectorAll("img")].slice(6).forEach(im=>{im.alt="";im.setAttribute("aria-hidden","true")});
+  const dt=document.getElementById("drift"), dn=dt.children.length; dt.innerHTML=dt.innerHTML.repeat(4);   // two identical halves, wide enough for a desktop
+  [...dt.querySelectorAll("img")].slice(dn).forEach(im=>{im.alt="";im.setAttribute("aria-hidden","true")});
   // quote band parallax, gentle
   const band=document.querySelector(".band"), bimg=band.querySelector(".bandimg");
   const par=()=>{ const r=band.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
