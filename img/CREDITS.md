@@ -14,3 +14,11 @@ STILL PLACEHOLDERS (AI-generated with FLUX.1 [schnell], no people, free for comm
   window.jpg    Studio photo row, and behind the Joseph Pilates quote.
   props.jpg     Beside the FAQ.
   first.jpg     Visit the studio postcard.
+
+WHY PILATES cards (stock from Pexels, free licence, people are NOT Jolene or her clients; replace with her own):
+  why-1.jpg  Strength from the inside out   (Pexels photo 25599839)
+  why-2.jpg  Move with more ease            (Pexels photo 25596674)
+  why-3.jpg  Balance and control            (Pexels photo 25599830)
+  why-4.jpg  Mind and body together         (Pexels photo 25596767)
+  why-5.jpg  For every body                 (Pexels photo 9288101)
+INTRO / HERO footage: vid/intro.mp4 + vid/intro-w.mp4, poster img/intro.jpg (Pexels video 6111100, stock people).
