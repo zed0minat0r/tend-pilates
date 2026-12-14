@@ -19,6 +19,14 @@
  "address":{"@type":"PostalAddress","streetAddress":"156 Barton Drive","addressLocality":"Spring City","addressRegion":"PA","addressCountry":"US"},
  "areaServed":["Spring City, PA","Phoenixville, PA","Royersford, PA","Pottstown, PA"]}
 </script>
+<script>
+/* Intro/hero footage: choose the tall or wide cut and show its exact first frame as the poster at once, so the
+   picture is on screen immediately and simply starts moving (Matt 2026-12-14: "takes the video a second to load, it's awkward"). */
+var BGV_TALL = innerWidth < innerHeight * 1.1;
+function BGV(){ var vs = document.getElementsByTagName("video"), v = vs[vs.length - 1]; v.muted = true;
+  v.poster = BGV_TALL ? "img/intro.jpg?v=4" : "img/intro-w.jpg?v=4"; v.src = BGV_TALL ? "vid/intro.mp4?v=4" : "vid/intro-w.mp4?v=4"; }
+document.write('<link rel="preload" as="image" href="' + (BGV_TALL ? "img/intro.jpg?v=4" : "img/intro-w.jpg?v=4") + '">');
+</script>
 <style>
 /* Tend Pilates - template build 2026-10-24, same single-file pattern as noymi-cleaning / soley-painting.
    Newsreader + DM Sans is a pairing no other site of ours uses. Soft neutrals, one sage accent, one clay. */
@@ -242,6 +250,23 @@ section{padding:6.5rem 0;position:relative;overflow-x:clip}
 .card p{margin:0;font-size:.95rem;color:var(--ink-2)}
 .card .n{position:absolute;right:18px;top:10px;font-family:var(--display);font-size:2.6rem;color:rgba(95,108,82,.14)}
 
+/* ── ABOUT, livelier (Matt 2026-12-14: "much more dynamic and interesting"): three of her photos drifting at different
+   speeds, a slowly turning badge, and her first line lighting up word by word as it scrolls into view ── */
+.ab-pics{position:relative;width:min(84vw,400px);aspect-ratio:4/4.9;justify-self:center;margin:0 auto}
+.ab-pics .portrait{position:absolute;left:13%;top:4%;width:74%;opacity:1;transform:none}
+.ab-pics .portrait img{box-shadow:0 30px 60px -34px rgba(47,52,42,.55)}
+.ab-pics [data-par]{will-change:transform;transition:none}
+.ab-p2,.ab-p3{position:absolute;object-fit:cover;border:5px solid var(--paper);box-shadow:0 18px 40px -22px rgba(47,52,42,.6)}
+.ab-p2{left:-3%;bottom:3%;width:36%;aspect-ratio:4/5;border-radius:16px}
+.ab-p3{right:-2%;top:0;width:28%;aspect-ratio:1;border-radius:50%}
+.ab-badge{position:absolute;right:1%;bottom:9%;width:27%;filter:drop-shadow(0 12px 18px rgba(47,52,42,.25))}
+.ab-badge .spin{transform-origin:60px 60px;animation:abspin 26s linear infinite}
+@keyframes abspin{to{transform:rotate(360deg)}}
+.about p.first.lit{font-size:clamp(1.7rem,5.4vw,2.5rem);line-height:1.2;margin:.2rem 0 1.5rem;text-wrap:balance}
+.about p.first.lit .wd{opacity:.2;transition:opacity .5s ease}
+.about p.first.lit .wd.on{opacity:1}
+.about p.first.lit .wd.hl{font-style:italic;color:var(--sage-2)}
+@media(min-width:960px){.about .grid.ab{grid-template-columns:.9fr 1.1fr;max-width:1060px;gap:4.5rem;align-items:center}.ab-pics{width:min(100%,440px)}}
 /* why private: a quiet side-by-side instead of icon cards (Matt 2026-12-13: sections "look extremely AI generated") */
 .vs{max-width:900px;margin:0 auto;background:rgba(255,253,249,.72);border:1px solid rgba(95,108,82,.16);border-radius:26px;padding:.4rem clamp(1.2rem,4vw,2.8rem)}
 .vs-head,.vs-row{display:grid;grid-template-columns:1fr 1.3fr;gap:2rem;align-items:center;text-align:center}
@@ -454,7 +479,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 <div class="splash" id="splash" role="dialog" aria-label="Tend Pilates">
   <!-- FOOTAGE SLOT: vid/intro.mp4 (phone) and vid/intro-w.mp4 (wide). Stock wide shot of a reformer class with the
        instructor walking the room (Mixkit 48556, free licence). The people are NOT Jolene or her clients. Replace both files with a slow clip of HER studio when she has one. -->
-  <video class="bgv" muted loop playsinline autoplay preload="auto" poster="img/intro.jpg?v=3" aria-hidden="true"></video>
+  <video class="bgv" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><script>BGV()</script>
   <div class="sin">
     <div class="wm" aria-hidden="true"><span>T</span><span>e</span><span>n</span><span>d</span></div>
     <div class="rule"></div>
@@ -476,7 +501,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 <main id="top">
 <!-- ═══ HERO ═══ -->
 <header class="hero" id="hero">
-  <div class="bg"><video class="bgv" muted loop playsinline autoplay preload="auto" poster="img/intro.jpg?v=3" aria-label="A reformer Pilates class in a bright studio"></video></div>
+  <div class="bg"><video class="bgv" muted loop playsinline autoplay preload="auto" aria-label="A reformer Pilates class in a bright studio"></video><script>BGV()</script></div>
   <div class="wrap">
     <div>
       <span class="eyebrow">Private Pilates · Spring City, PA</span>
@@ -498,19 +523,28 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 
 <!-- ═══ ABOUT ═══ -->
 <section class="about" id="about">
-  <div class="wrap grid">
-    <!-- PHOTO SLOT "portrait": img/jolene.jpg. Hers (from tendpilates.com). When she sends a photo of herself
-         in the studio, save it over img/jolene.jpg and it appears here. Tall photos work best (4:5). -->
-    <figure class="portrait" style="margin:0">
-      <div class="frame"></div>
-      <img src="img/jolene.jpg" alt="Jolene Smith, owner and instructor at Tend Pilates" width="1125" height="1500" loading="lazy">
-      <figcaption class="cap">Jolene Smith</figcaption>
-    </figure>
+  <div class="wrap grid ab">
+    <!-- PHOTO SLOTS: img/jolene.jpg (portrait), img/cadillac.jpg and img/circle.jpg (the two small studio photos). All HERS.
+         When she sends a photo of herself in the studio, save it over img/jolene.jpg. The three photos drift at
+         different speeds as the page scrolls, and the badge turns slowly. -->
+    <div class="ab-pics">
+      <figure class="portrait" style="margin:0" data-par="-.05">
+        <div class="frame"></div>
+        <img src="img/jolene.jpg" alt="Jolene Smith, owner and instructor at Tend Pilates" width="1125" height="1500" loading="lazy">
+        <figcaption class="cap">Jolene Smith</figcaption>
+      </figure>
+      <img class="ab-p2" data-par=".1" src="img/cadillac.jpg" alt="The Cadillac in Jolene's studio" loading="lazy" style="object-position:50% 30%">
+      <img class="ab-p3" data-par="-.13" src="img/circle.jpg" alt="A magic circle in Jolene's studio" loading="lazy" style="object-position:50% 60%">
+      <svg class="ab-badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="abc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+        <circle cx="60" cy="60" r="59" fill="#FFFDF9"/><circle cx="60" cy="60" r="30" fill="none" stroke="#B9835F" stroke-width=".8"/>
+        <g class="spin"><text font-family="DM Sans,sans-serif" font-size="8.6" font-weight="600" letter-spacing="2.3" fill="#5F6C52"><textPath href="#abc">PEAK PILATES CERTIFIED · 25 YEARS OF PRACTICE · </textPath></text></g>
+        <text x="60" y="66" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="20" fill="#5F6C52">25</text></svg>
+    </div>
     <div class="story">
       <span class="eyebrow rv">Meet your teacher</span>
       <h2 class="rv d1">Jolene <i>Smith</i></h2>
-      <p class="first rv d1">I've been doing Pilates for over 25 years, and I still love it.</p>
-      <p class="rv d2">To me, Pilates is about moving well in everyday life, whether that's carrying groceries, playing with your kids or getting up off the floor with ease. Good form matters, and so does enjoying yourself.</p>
+      <p class="first lit" id="abq">I've been doing Pilates for over 25 years, and I still love it.</p>
+      <p class="rv d1">To me, Pilates is about moving well in everyday life, whether that's carrying groceries, playing with your kids or getting up off the floor with ease. Good form matters, and so does enjoying yourself.</p>
       <p class="rv d2">I believe Pilates is for every age and every ability, and that it should be fun. As a mom and a Peak Pilates certified instructor, I keep sessions real and all about your goals.</p>
       <p class="sign rv d2"><i>Jolene</i><span>Owner &amp; instructor · Peak Pilates certified</span></p>
       <div class="stats rv d3">
@@ -761,8 +795,8 @@ const EQUIP = [
 ];
 
 (()=>{
-  // background footage: the tall cut on phones, the wide cut on bigger screens. Never gated on reduced motion.
-  document.querySelectorAll("video.bgv").forEach(v=>{ v.muted=true; v.src=innerWidth<innerHeight*1.1?"vid/intro.mp4?v=3":"vid/intro-w.mp4?v=3"; const go=()=>v.play().catch(()=>{}); go(); addEventListener("touchstart",go,{once:true,passive:true}); addEventListener("click",go,{once:true}); });
+  // background footage is wired by the inline script next to each <video> (see BGV in the head); here we only make sure it plays
+  document.querySelectorAll("video.bgv").forEach(v=>{ const go=()=>v.play().catch(()=>{}); go(); addEventListener("touchstart",go,{once:true,passive:true}); addEventListener("click",go,{once:true}); });
   const splash=document.getElementById("splash");
   const enter=()=>{ splash.classList.add("out"); document.body.classList.remove("locked"); setTimeout(()=>document.getElementById("hero").classList.add("go"),700); setTimeout(()=>splash.remove(),2600); };
   document.getElementById("enter").addEventListener("click",enter);
@@ -866,6 +900,22 @@ const EQUIP = [
     a.addEventListener("click",e=>{ const el=document.querySelector(id); if(!el) return; e.preventDefault(); glide(el); history.replaceState(null,"",id); });
   });
   ["wheel","touchstart"].forEach(ev=>addEventListener(ev,()=>cancelAnimationFrame(raf),{passive:true}));
+})();
+</script>
+<script>
+/* About: photos drift at their own speed, and Jolene's first line lights up word by word */
+(function(){
+  var pics = [].slice.call(document.querySelectorAll('.ab-pics [data-par]')), q = document.getElementById('abq');
+  var words = q.textContent.trim().split(/\s+/); q.setAttribute('aria-label', q.textContent.trim());
+  q.innerHTML = words.map(function(w){ return '<span class="wd' + (/love|it\.$|still/.test(w) ? ' hl' : '') + '" aria-hidden="true">' + w + '</span>'; }).join(' ');
+  var wd = [].slice.call(q.querySelectorAll('.wd')), raf = 0;
+  function upd(){ raf = 0; var vh = window.innerHeight;
+    pics.forEach(function(el){ var r = el.parentNode.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return; var k = (r.top + r.height / 2 - vh / 2); el.style.transform = 'translate3d(0,' + (k * parseFloat(el.dataset.par)).toFixed(1) + 'px,0)'; });
+    var qr = q.getBoundingClientRect(), p = Math.max(0, Math.min(1, (vh * .86 - qr.top) / (vh * .42))), n = Math.round(p * wd.length);
+    wd.forEach(function(w, i){ w.classList.toggle('on', i < n); });
+  }
+  window.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  window.addEventListener('resize', upd); upd();
 })();
 </script>
 <script>
