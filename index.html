@@ -452,9 +452,9 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 
 <!-- ═══ SPLASH ═══ -->
 <div class="splash" id="splash" role="dialog" aria-label="Tend Pilates">
-  <!-- FOOTAGE SLOT: vid/intro.mp4 (phone) and vid/intro-w.mp4 (wide). Stock clip of a one-on-one reformer
-       session, slowed a little (Pexels 6111100, free licence). The people are NOT Jolene or her client. Replace both files with a slow clip of HER studio when she has one. -->
-  <video class="bgv" muted loop playsinline autoplay preload="auto" poster="img/intro.jpg" aria-hidden="true"></video>
+  <!-- FOOTAGE SLOT: vid/intro.mp4 (phone) and vid/intro-w.mp4 (wide). Stock wide shot of a reformer class with the
+       instructor walking the room (Mixkit 48556, free licence). The people are NOT Jolene or her clients. Replace both files with a slow clip of HER studio when she has one. -->
+  <video class="bgv" muted loop playsinline autoplay preload="auto" poster="img/intro.jpg?v=3" aria-hidden="true"></video>
   <div class="sin">
     <div class="wm" aria-hidden="true"><span>T</span><span>e</span><span>n</span><span>d</span></div>
     <div class="rule"></div>
@@ -476,7 +476,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 <main id="top">
 <!-- ═══ HERO ═══ -->
 <header class="hero" id="hero">
-  <div class="bg"><video class="bgv" muted loop playsinline autoplay preload="auto" poster="img/intro.jpg" aria-label="A one-on-one Pilates session on the reformer"></video></div>
+  <div class="bg"><video class="bgv" muted loop playsinline autoplay preload="auto" poster="img/intro.jpg?v=3" aria-label="A reformer Pilates class in a bright studio"></video></div>
   <div class="wrap">
     <div>
       <span class="eyebrow">Private Pilates · Spring City, PA</span>
@@ -762,7 +762,7 @@ const EQUIP = [
 
 (()=>{
   // background footage: the tall cut on phones, the wide cut on bigger screens. Never gated on reduced motion.
-  document.querySelectorAll("video.bgv").forEach(v=>{ v.muted=true; v.src=innerWidth<innerHeight*1.1?"vid/intro.mp4":"vid/intro-w.mp4"; const go=()=>v.play().catch(()=>{}); go(); addEventListener("touchstart",go,{once:true,passive:true}); addEventListener("click",go,{once:true}); });
+  document.querySelectorAll("video.bgv").forEach(v=>{ v.muted=true; v.src=innerWidth<innerHeight*1.1?"vid/intro.mp4?v=3":"vid/intro-w.mp4?v=3"; const go=()=>v.play().catch(()=>{}); go(); addEventListener("touchstart",go,{once:true,passive:true}); addEventListener("click",go,{once:true}); });
   const splash=document.getElementById("splash");
   const enter=()=>{ splash.classList.add("out"); document.body.classList.remove("locked"); setTimeout(()=>document.getElementById("hero").classList.add("go"),700); setTimeout(()=>splash.remove(),2600); };
   document.getElementById("enter").addEventListener("click",enter);
