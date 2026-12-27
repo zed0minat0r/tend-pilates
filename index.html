@@ -468,6 +468,49 @@ footer a:hover{border-color:currentColor}
 footer{padding-top:3.6rem!important;padding-bottom:2.4rem!important}
 footer .mark{font-size:2.2rem!important;margin:0 0 .5rem!important}
 footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid rgba(95,108,82,.2);text-align:center}
+/* ── WHO IT IS FOR: six photo panels, one open at a time. Side by side on a desktop, stacked on a phone.
+   The photo and the words keep one fixed size, the panel only uncovers them, so nothing stretches or re-wraps. ── */
+.fy{background:var(--card);overflow-anchor:none}
+.fy-l{--cw:104px;--g:12px;--ph:310px;--ah:640px;--aw:calc(min(1120px,100vw - 32px) - 5*(var(--cw) + var(--g)));
+  list-style:none;margin:0 auto;padding:0;display:flex;gap:var(--g);height:var(--ah)}
+.fy-l>li{position:relative;flex:0 0 auto;width:var(--cw);height:100%;border-radius:22px;overflow:hidden;background:var(--deep);color:#fff;isolation:isolate;
+  transition:width .85s var(--soft),height .85s var(--soft)}
+.fy-l>li.on{width:var(--aw)}
+.fy-im{position:absolute;top:0;left:50%;width:var(--aw);height:var(--ph);margin-left:calc(var(--aw)/-2);transform:translateX(var(--sx,0));transition:transform .85s var(--soft)}
+.fy-l>li.on .fy-im{transform:none}
+.fy-im img{width:100%;height:100%;object-fit:cover}
+.fy-im::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(180deg,rgba(47,52,42,.1) 45%,var(--deep) 97%)}
+.fy-t{position:absolute;inset:0;z-index:2;width:100%;border:0;padding:0 10px 26px;background:none;color:#fff;cursor:pointer;font-family:var(--display);font-weight:300;font-size:1.22rem;line-height:1.14;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;text-align:center;transition:opacity .35s ease .4s}
+.fy-t span{height:7.2em;display:grid;align-items:center}
+.fy-t::after{content:"+";width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;font:300 1.25rem/1 var(--body);transition:background .4s,color .4s}
+.fy-t:focus-visible{outline:2px solid #fff;outline-offset:-6px;border-radius:22px}
+.fy-l>li.on .fy-t{opacity:0;pointer-events:none;transition:opacity .2s ease}
+.fy-b{position:absolute;left:50%;top:calc(var(--ph) - 44px);width:var(--aw);margin-left:calc(var(--aw)/-2);padding:0 30px 30px;text-align:center;display:grid;justify-items:center;gap:.8rem;
+  opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility 0s .25s}
+.fy-l>li.on .fy-b{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease .42s,transform .7s var(--ease) .42s,visibility 0s}
+.fy-b h3{font-size:clamp(2rem,3.6vw,2.7rem)}
+.fy-b p{margin:0;max-width:27rem;font-size:1rem;line-height:1.5;color:rgba(255,255,255,.86)}
+.fy-b ul{list-style:none;margin:0;padding:0;font-family:var(--display);font-style:italic;font-size:1.12rem;line-height:1.3;color:#D9E0CE;display:grid;gap:.34rem}
+.fy-c{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.4rem 1.4rem;margin-top:.3rem}
+.fy-c .btn{background:#fff;border-color:#fff;color:var(--ink);z-index:0}
+.fy-c .btn:hover{color:#fff}
+.fy-c .ask{min-height:var(--tap);display:inline-flex;align-items:center;font-size:.95rem;color:#fff;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.45)}
+@media(hover:hover){.fy-t:hover::after{background:#fff;color:var(--ink)}}
+@media(max-width:899px){
+  .fy-l{--aw:min(86vw,520px);--ph:calc(var(--aw)*.62);--sh:78px;--g:10px;--ah:560px;width:var(--aw);height:auto;flex-direction:column}
+  .fy-l>li,.fy-l>li.on{width:100%}
+  .fy-l>li{height:var(--sh)} .fy-l>li.on{height:var(--ah)}
+  .fy-im{transform:translateY(calc((var(--sh) - var(--ph))*var(--sy,.4)))}
+  .fy-l>li::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(47,52,42,.62);transition:opacity .6s ease;pointer-events:none}
+  .fy-l>li.on::before{opacity:0}
+  .fy-t{flex-direction:row;justify-content:center;padding:0 54px;font-size:1.28rem}
+  .fy-t span{height:auto}
+  .fy-t::after{position:absolute;right:16px;top:50%;margin-top:-16px;width:32px;height:32px}
+  .fy-b{padding:0 20px 24px;top:calc(var(--ph) - 34px);gap:.7rem}
+  .fy-b h3{font-size:1.85rem}
+  .fy-b p{font-size:.98rem}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.postcard img{transform:none}.drift .dt{animation:none}.rv{opacity:1;transform:none}.hero h1 .w>span{transform:none}.portrait{opacity:1;transform:none}}
 </style>
 </head>
@@ -633,6 +676,57 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
         <div class="one-ticks" id="oneTicks"></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ═══ WHO IT IS FOR ═══ -->
+<!-- Jolene 2026-12-27: likes how innerprac.com lets you pick the group that sounds like you. All six stay in view; tapping one opens it.
+     PHOTO SLOTS: img/for-1.jpg to for-6.jpg (16:10). STOCK (Pexels), not Jolene or her clients: save hers over the same names. -->
+<section class="fy" id="for-you">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv">Who comes here</span>
+      <h2 class="rv d1">Which one <i>sounds like you?</i></h2>
+      <p class="lead rv d2">Every session is private, so it starts from where you are.</p>
+    </div>
+    <ul class="fy-l rv" id="fyl">
+      <li class="on" style="--sy:.62;--sx:28px">
+        <div class="fy-im"><img src="img/for-1.jpg" alt="An instructor guiding a client through her first roll-back" loading="lazy"></div>
+        <button class="fy-t" type="button" aria-expanded="true" aria-controls="fy1"><span>New to Pilates</span></button>
+        <div class="fy-b" id="fy1"><h3>New to <i>Pilates</i></h3><p>No experience needed. Your first session starts with a conversation, then a few simple movements.</p><ul><li>Learn each movement at your own pace</li><li>Try the equipment with Jolene beside you</li><li>Leave with a plan that is yours</li></ul>
+          <div class="fy-c"><a class="btn" href="#book">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28New%20to%20Pilates%29">Text Jolene</a></div></div>
+      </li>
+      <li style="--sy:.35;--sx:0px">
+        <div class="fy-im"><img src="img/for-2.jpg" alt="Two women working on balance together" loading="lazy"></div>
+        <button class="fy-t" type="button" aria-expanded="false" aria-controls="fy2"><span>Moving well with age</span></button>
+        <div class="fy-b" id="fy2"><h3>Moving well <i>with age</i></h3><p>Low-impact work for everyday life, like carrying groceries or getting up off the floor with ease.</p><ul><li>Practice balance and control</li><li>Work on strength and mobility</li><li>Adapted to what your body can do</li></ul>
+          <div class="fy-c"><a class="btn" href="#book">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28Moving%20well%20with%20age%29">Text Jolene</a></div></div>
+      </li>
+      <li style="--sy:.3;--sx:-60px">
+        <div class="fy-im"><img src="img/for-3.jpg" alt="A standing lunge on the reformer, arms reaching up" loading="lazy"></div>
+        <button class="fy-t" type="button" aria-expanded="false" aria-controls="fy3"><span>Stronger and taller</span></button>
+        <div class="fy-b" id="fy3"><h3>Stronger <i>and taller</i></h3><p>Deep core work that supports everything you do, with close attention to good form.</p><ul><li>Strength from the inside out</li><li>Posture and alignment</li><li>More ease when you move</li></ul>
+          <div class="fy-c"><a class="btn" href="#book">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28Stronger%20and%20taller%29">Text Jolene</a></div></div>
+      </li>
+      <li style="--sy:.2;--sx:-40px">
+        <div class="fy-im"><img src="img/for-4.jpg" alt="An instructor supporting a client seated on the reformer" loading="lazy"></div>
+        <button class="fy-t" type="button" aria-expanded="false" aria-controls="fy4"><span>Working around an injury</span></button>
+        <div class="fy-b" id="fy4"><h3>Working around <i>an injury</i></h3><p>Tell Jolene about past injuries and current limits, and the work is shaped around them.</p><ul><li>Springs can support you or challenge you</li><li>Every repetition is watched</li><li>Under a doctor's care? Ask them first</li></ul>
+          <div class="fy-c"><a class="btn" href="#book">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28Working%20around%20an%20injury%29">Text Jolene</a></div></div>
+      </li>
+      <li style="--sy:.35;--sx:20px">
+        <div class="fy-im"><img src="img/for-5.jpg" alt="A mother on a mat with her young daughter" loading="lazy"></div>
+        <button class="fy-t" type="button" aria-expanded="false" aria-controls="fy5"><span>Busy parents</span></button>
+        <div class="fy-b" id="fy5"><h3>Busy <i>parents</i></h3><p>Jolene is a mom too. This is time to focus, tune in and give your body some attention.</p><ul><li>An appointment that is just for you</li><li>Strength for lifting, carrying and playing</li><li>No class to keep up with</li></ul>
+          <div class="fy-c"><a class="btn" href="#book">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28Busy%20parents%29">Text Jolene</a></div></div>
+      </li>
+      <li style="--sy:.55;--sx:-95px">
+        <div class="fy-im"><img src="img/for-6.jpg" alt="A kneeling back bend on the Cadillac springs" loading="lazy"></div>
+        <button class="fy-t" type="button" aria-expanded="false" aria-controls="fy6"><span>Already practicing</span></button>
+        <div class="fy-b" id="fy6"><h3>Already <i>practicing</i></h3><p>Experienced students go further here, and still at their own pace.</p><ul><li>The full studio to work with</li><li>Eyes on your form the whole time</li><li>Each session builds on the one before</li></ul>
+          <div class="fy-c"><a class="btn" href="#book">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28Already%20practicing%29">Text Jolene</a></div></div>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -901,6 +995,32 @@ const EQUIP = [
   }
   window.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
   window.addEventListener('resize', upd); upd();
+})();
+</script>
+<script>
+/* Who it is for: one panel open at a time. On a phone the opened panel is kept fully in view while it grows. */
+(function(){
+  var L = document.getElementById('fyl'), it = [].slice.call(L.children), nav = document.querySelector('.nav'), raf = 0;
+  function fit(){ var h = 0; it.forEach(function(li){ var b = li.querySelector('.fy-b'); h = Math.max(h, b.offsetTop + b.offsetHeight); }); L.style.setProperty('--ah', h + 'px'); }   // tallest one sets the size, so the page below never moves
+  function keep(li){
+    cancelAnimationFrame(raf);
+    if (innerWidth > 899) return;
+    var cs = getComputedStyle(L), sh = parseFloat(cs.getPropertyValue('--sh')), g = parseFloat(cs.getPropertyValue('--g')), ah = parseFloat(cs.getPropertyValue('--ah'));
+    var top = L.getBoundingClientRect().top + scrollY + it.indexOf(li) * (sh + g), room = nav.offsetHeight + 14, from = scrollY, to = from;
+    if (top + ah > from + innerHeight - 14) to = top + ah - innerHeight + 14;
+    if (top < to + room) to = top - room;
+    if (Math.abs(to - from) < 2) return;
+    var t0 = performance.now(), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (function step(now){ var k = still ? 1 : Math.min(1, Math.max(0, (now - t0) / 850)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; scrollTo(0, from + (to - from) * e); if (k < 1) raf = requestAnimationFrame(step); })(t0);
+  }
+  it.forEach(function(li){ var t = li.querySelector('.fy-t'); t.addEventListener('click', function(){
+    if (li.classList.contains('on')) return;
+    it.forEach(function(o){ var on = o === li; o.classList.toggle('on', on); o.querySelector('.fy-t').setAttribute('aria-expanded', on); });
+    keep(li);
+  }); });
+  ['wheel', 'touchstart'].forEach(function(e){ addEventListener(e, function(){ cancelAnimationFrame(raf); }, { passive: true }); });
+  var w = 0; function size(){ if (innerWidth !== w){ w = innerWidth; fit(); } }
+  size(); addEventListener('resize', size); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
 </body>
