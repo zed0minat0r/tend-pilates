@@ -23,3 +23,5 @@ STOCK (Pexels, free licence; real photos but NOT Jolene, her clients or her stud
   for-expecting.jpg  Who comes here, expecting   (Pexels photo 7055680)
   for-6.jpg     Who comes here, practicing       (Pexels photo 1103201)
   quote.jpg     Behind the Joseph Pilates quote  (Pexels photo 36833353)
+
+- hero-wide.jpg: Pexels 25599824 (stock, opening photo on computers; phones show her own cadillac.jpg)

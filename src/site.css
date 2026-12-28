@@ -1,13 +1,17 @@
 /* Tend Pilates - template build 2026-10-24, same single-file pattern as noymi-cleaning / soley-painting.
-   Newsreader + DM Sans is a pairing no other site of ours uses. Soft neutrals, one sage accent, one clay. */
+   Fonts and colours are Jolene's own (2026-12-28): Cormorant Garamond for headlines, Tenor Sans for everything else, #0D1B14 and #FAF7F0. */
+/* size-adjust: Cormorant draws small for its size, this brings it level with the text around it. Tenor Sans has one weight, so no fake bold. */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;size-adjust:112%;src:url(/fonts/cormorant.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;font-display:swap;size-adjust:112%;src:url(/fonts/cormorant-italic.woff2) format("woff2")}
+@font-face{font-family:"Tenor Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/tenor-sans.woff2) format("woff2")}
 :root{
   --paper:#FAF7F0; --paper-2:#F1ECE0; --card:#FFFEFB;
   --ink:#0D1B14; --ink-2:#4C5A52; --faint:#6E7A73; --line:rgba(13,27,20,.12); --line-2:rgba(13,27,20,.22);
   --sage:#7C9184; --sage-2:#3F5D4C; --clay:#8DA396; --deep:#0D1B14;
-  --display:"Newsreader",Georgia,serif; --body:"DM Sans",system-ui,-apple-system,sans-serif;
+  --display:"Cormorant Garamond",Georgia,serif; --body:"Tenor Sans",system-ui,-apple-system,sans-serif;
   --tap:48px; --ease:cubic-bezier(.25,.1,.15,1); --soft:cubic-bezier(.45,.05,.25,1);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;font-synthesis:none}
 html{-webkit-text-size-adjust:100%}
 section,header{scroll-margin-top:76px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -17,7 +21,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:var(--display);font-weight:300;margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:clamp(2.3rem,6vw,3.9rem)}
 h2 i,h1 i{font-style:italic;color:var(--sage-2)}
 .wrap{width:min(1120px,100% - 32px);margin:0 auto}
@@ -46,10 +50,8 @@ section{padding:6.5rem 0;position:relative;overflow-x:clip}
 /* ── SPLASH: full-bleed photograph, wordmark reversed out, a line that draws, then it lifts away ── */
 .splash{position:fixed;inset:0;z-index:90;display:grid;place-items:center;color:#fff;text-align:center;overflow:hidden;transition:opacity 1.8s var(--soft)}
 .splash .sin{transition:opacity 1.2s var(--soft),transform 2.2s var(--soft)}
-.hero .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-/* the video blends in over the already-moving still once it is really playing (Matt 2026-12-14: ".5 second delay") */
-/* ONE video plays behind both the intro and the hero, full screen and running up under the nav. Enter only fades the layers
-   on top of it, so the footage never swaps, resizes or restarts (Matt 2026-12-28: "the video glitches... like it repositions"). */
+.hero .bg .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* ONE still photo sits behind both the intro and the hero (Jolene 2026-12-28: no video on the opening page). Enter only fades the layers on top of it. */
 html{scrollbar-gutter:stable}   /* the scrollbar appearing on Enter must not resize the footage either */
 body{transition:background-color 1.6s var(--soft)}
 body.locked{background:#0D1B14}
@@ -57,12 +59,12 @@ body.locked{background:#0D1B14}
 .locked .hero .bg{background:#0D1B14}
 .nav,.hero .wrap,.hero::before,.ticker,#about{transition:opacity 1.6s var(--soft)}
 .locked .nav,.locked .hero .wrap,.locked .hero::before,.locked .ticker,.locked #about{opacity:0}
-video.bgv{opacity:0;transition:opacity 1.4s ease}
-video.bgv.playing{opacity:1}
+.hero .bg .bgv{opacity:0;animation:none;transition:opacity 1s ease}
+.hero .bg .bgv.playing{opacity:1}
 .splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:kb 14s ease-out forwards}
 .splash::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,20,.35),rgba(13,27,20,.65))}
 .splash .sin{position:relative;z-index:1;display:grid;justify-items:center;gap:1.1rem;padding:0 24px}
-.splash .wm{font-family:var(--display);font-weight:300;font-size:clamp(4.4rem,18vw,9rem);line-height:.9;letter-spacing:-.03em}
+.splash .wm{font-family:var(--display);font-weight:400;font-size:clamp(4.4rem,18vw,9rem);line-height:.9;letter-spacing:-.03em}
 .splash .wm span{display:inline-block;opacity:0;transform:translateY(24px);animation:up .9s var(--ease) forwards}
 .splash .wm span:nth-child(2){animation-delay:.07s}.splash .wm span:nth-child(3){animation-delay:.14s}.splash .wm span:nth-child(4){animation-delay:.21s}
 .splash .sub{font-size:.78rem;letter-spacing:.42em;text-transform:uppercase;opacity:0;animation:fade .8s .45s forwards}
@@ -141,7 +143,7 @@ video.bgv.playing{opacity:1}
 .about p{color:var(--ink-2)}
 .about p.first::first-letter{font-family:var(--display);float:left;font-size:4.6rem;line-height:.82;padding:.06em .12em 0 0;color:var(--sage-2)}
 .stats{display:grid;text-align:center;gap:1.2rem;margin-top:2.4rem;border-top:1px solid var(--line);padding-top:2rem}
-.stats b{display:block;font-family:var(--display);font-weight:300;font-size:clamp(3rem,7vw,4.4rem);line-height:1;color:var(--ink)}
+.stats b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(3rem,7vw,4.4rem);line-height:1;color:var(--ink)}
 .stats span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
 .about p.first{font-family:var(--display);font-size:clamp(1.45rem,3.6vw,1.8rem);line-height:1.35;color:var(--ink);margin:0 0 1.2rem}
 .about .sign{margin:1.6rem 0 0;display:grid;gap:.2rem;justify-items:center}
@@ -220,7 +222,7 @@ video.bgv.playing{opacity:1}
 .ab-pics::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,20,0) 48%,rgba(13,27,20,.55) 74%,rgba(13,27,20,.9) 100%)}
 .ab-pics figcaption{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 1.2rem 1.5rem;display:grid;justify-items:center;gap:.35rem;text-align:center;color:#fff}
 .ab-pics figcaption span{font-size:.64rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;opacity:.9}
-.ab-pics figcaption b{font-family:var(--display);font-weight:300;font-size:clamp(2.3rem,9vw,3rem);line-height:1;letter-spacing:-.02em}
+.ab-pics figcaption b{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,9vw,3rem);line-height:1;letter-spacing:-.02em}
 .ab-pics figcaption b i{font-style:italic;color:#FAF7F0}
 .ab-pics figcaption small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.82}
 .about .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
@@ -240,7 +242,7 @@ video.bgv.playing{opacity:1}
 .one::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,20,.08) 30%,rgba(13,27,20,.6) 66%,rgba(13,27,20,.9) 100%)}
 .one-in{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 clamp(1.2rem,5vw,3rem) clamp(1.4rem,4vw,2.4rem);display:grid;justify-items:center;gap:.9rem;text-align:center;color:#fff}
 .one-k{font-size:.64rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;opacity:.9}
-.one-line{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(1.55rem,4.6vw,2.5rem);line-height:1.18;max-width:22ch;min-height:3.6em;display:grid;align-items:end;text-wrap:balance;transition:opacity .5s ease,transform .6s var(--ease)}
+.one-line{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.55rem,4.6vw,2.5rem);line-height:1.18;max-width:22ch;min-height:3.6em;display:grid;align-items:end;text-wrap:balance;transition:opacity .5s ease,transform .6s var(--ease)}
 .one-line.swap{opacity:0;transform:translateY(10px)}
 .one-ticks{display:flex;gap:.5rem}
 .one-ticks button{width:34px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
@@ -297,7 +299,7 @@ details.faq .ans li::before{content:"";position:absolute;left:0;top:.5em;width:.
 .band{min-height:78vh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;padding:7rem 0}
 .band .bandimg{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;z-index:-2;will-change:transform}
 .band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,27,20,.54),rgba(13,27,20,.64))}
-.band blockquote{text-shadow:0 2px 24px rgba(0,0,0,.25);font-family:var(--display);font-weight:300;font-size:clamp(2rem,5.6vw,3.8rem);line-height:1.15;margin:0 auto;max-width:18ch;text-wrap:balance}
+.band blockquote{text-shadow:0 2px 24px rgba(0,0,0,.25);font-family:var(--display);font-weight:400;font-size:clamp(2rem,5.6vw,3.8rem);line-height:1.15;margin:0 auto;max-width:18ch;text-wrap:balance}
 .band blockquote i{color:#FAF7F0}
 .band p{margin-top:1.4rem;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
 
@@ -347,7 +349,7 @@ footer .fine{margin-top:2rem;font-size:.75rem;opacity:.6}
   display:grid;justify-items:center;gap:.7rem;padding:1.6rem 1.4rem 1.7rem;border-radius:24px;background:rgba(255,253,249,.12);
   backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.28)}
 .pc-k{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
-.pc-addr{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.08}
+.pc-addr{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.08}
 .pc-addr i{color:#FAF7F0}
 .pc-go{color:#fff;border-color:rgba(255,255,255,.75);margin-top:.4rem}
 .pc-go::before{background:#fff}.pc-go:hover{color:var(--ink)}
@@ -450,7 +452,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 .fy-im{position:absolute;top:0;left:50%;width:var(--aw);height:var(--ph);margin-left:calc(var(--aw)/-2);transform:translate3d(calc((1 - var(--o))*var(--sx,0px)),0,0)}
 .fy-im img{width:100%;height:100%;object-fit:cover}
 .fy-im::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(180deg,rgba(13,27,20,.1) 45%,var(--deep) 97%)}
-.fy-t{position:absolute;inset:0;z-index:2;width:100%;border:0;padding:0 10px 26px;background:none;color:#fff;cursor:pointer;font-family:var(--display);font-weight:300;font-size:1.22rem;line-height:1.14;
+.fy-t{position:absolute;inset:0;z-index:2;width:100%;border:0;padding:0 10px 26px;background:none;color:#fff;cursor:pointer;font-family:var(--display);font-weight:500;font-size:1.22rem;line-height:1.14;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;text-align:center;transition:opacity .35s ease .3s}
 .fy-t span{height:7.2em;display:grid;align-items:center}
 .fy-t::after{content:"+";width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;font:300 1.25rem/1 var(--body);transition:background .4s,color .4s}
@@ -499,7 +501,7 @@ h1.pt{font-size:clamp(2.5rem,7vw,4.4rem)}
 .menu{position:fixed;inset:0;z-index:49;background:var(--deep);color:var(--paper);display:grid;place-content:center;justify-items:center;gap:.2rem;padding:80px 24px 32px;text-align:center;overflow:auto;
   opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
 .menu.open{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
-.menu a:not(.btn){font-family:var(--display);font-weight:300;font-size:clamp(1.8rem,8.6vw,2.7rem);line-height:1.1;padding:.36rem 1.2rem;text-decoration:none;opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .5s var(--ease)}
+.menu a:not(.btn){font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,8.6vw,2.7rem);line-height:1.1;padding:.36rem 1.2rem;text-decoration:none;opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .5s var(--ease)}
 .menu.open a:not(.btn){opacity:1;transform:none;transition-delay:calc(var(--i)*.04s + .06s)}
 .menu a[aria-current]{font-style:italic;color:#B9CCBF}
 .menu .btn{margin-top:1.4rem;background:var(--paper);border-color:var(--paper);color:var(--ink);z-index:0}
@@ -553,3 +555,9 @@ footer .fine{border-top-color:rgba(250,247,240,.16)!important;opacity:.75!import
 .cf .hp{position:absolute!important;left:-9999px;width:1px!important;min-height:0!important;height:1px}
 .cf .lf-m{margin:0}
 @media(max-width:640px){.cf{grid-template-columns:1fr}.cf .btn{width:100%}}
+/* her fonts are a little wider in small capitals and a little taller in headlines */
+.splash .sub{white-space:nowrap}
+@media(max-width:480px){.splash .sub{font-size:.68rem;letter-spacing:.24em;margin-right:-.24em}}
+@media(max-width:360px){.hero h1{font-size:2.5rem}.hero .lead{font-size:1rem;line-height:1.55}}
+body{font-variant-numeric:lining-nums}
+@media(max-width:899px){.fy-t{font-size:1.18rem;padding:0 50px}}

@@ -21,8 +21,6 @@ const EQUIP = [
 ];
 
 (()=>{
-  // background footage is wired by the inline script next to each <video> (see BGV in the head); here we only make sure it plays
-  document.querySelectorAll("video.bgv").forEach(v=>{ const on=()=>{ if(v.currentTime>0.03) v.classList.add("playing"); }; v.addEventListener("timeupdate",on); const go=()=>v.play().catch(()=>{}); go(); addEventListener("touchstart",go,{once:true,passive:true}); addEventListener("click",go,{once:true}); });
   const splash=document.getElementById("splash"), hero=document.getElementById("hero");
   if(splash && hero){ const enter=()=>{ splash.classList.add("out"); document.body.classList.remove("locked"); setTimeout(()=>hero.classList.add("go"),700); setTimeout(()=>splash.remove(),2600); };
   if(document.body.classList.contains("locked")) document.getElementById("enter").addEventListener("click",enter);
