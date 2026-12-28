@@ -24,4 +24,4 @@ STOCK (Pexels, free licence; real photos but NOT Jolene, her clients or her stud
   for-6.jpg     Who comes here, practicing       (Pexels photo 1103201)
   quote.jpg     Behind the Joseph Pilates quote  (Pexels photo 36833353)
 
-- hero-wide.jpg: Pexels 25599824 (stock, opening photo on computers; phones show her own cadillac.jpg)
+- hero-wide.jpg: Pexels 25599824 (stock, opening photo). hero-tall.jpg: the same photo, tall crop for phones.

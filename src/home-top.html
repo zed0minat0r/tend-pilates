@@ -5,6 +5,6 @@
   if (to) { location.replace(to); return; }
   var nt = (performance.getEntriesByType("navigation")[0] || {}).type, inside = document.referrer.indexOf(location.origin + "/") === 0 && nt !== "reload", seen = 0;
   try { seen = sessionStorage.getItem("in"); sessionStorage.setItem("in", 1); } catch (e) {}
-  if (inside || (nt === "back_forward" && seen) || (location.hash && location.hash !== "#top")) { document.body.classList.remove("locked"); document.write('<style>.splash{display:none!important}</style>'); }
+  if (inside || (nt === "back_forward" && seen) || (location.hash && location.hash !== "#top")) { document.body.classList.remove("locked"); document.body.classList.add("back"); document.write('<style>.splash{display:none!important}</style>'); }
 })();
 </script>

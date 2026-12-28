@@ -10,7 +10,7 @@
 <meta property="og:description" content="Private 1:1 Pilates in Spring City, PA with Jolene Smith: reformer, Cadillac, chair, spine corrector and mat sessions, one client at a time. Minutes from Phoenixville. Book a session.">
 <meta property="og:image" content="https://tend-pilates.vercel.app/img/jolene.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230D1B14'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='32' text-anchor='middle' fill='%23FAF7F0'%3ET%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/tenor-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/tenor-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ExerciseGym","name":"Tend Pilates","description":"Private 1:1 Pilates sessions on the reformer, Cadillac, chair, spine corrector and mat with Jolene Smith, Peak Pilates certified instructor.",
  "founder":{"@type":"Person","name":"Jolene Smith"},"telephone":"+1-610-316-8242","email":"hello@tendpilates.com",
@@ -18,8 +18,9 @@
  "address":{"@type":"PostalAddress","streetAddress":"156 Barton Drive","addressLocality":"Spring City","addressRegion":"PA","addressCountry":"US"},
  "areaServed":["Spring City, PA","Phoenixville, PA","Royersford, PA","Pottstown, PA"]}
 </script>
-<link rel="stylesheet" href="/site.css?v=a89fa772">
-<link rel="prefetch" href="/about"><link rel="prefetch" href="/sessions">
+<style>@view-transition{navigation:auto}</style>
+<link rel="stylesheet" href="/site.css?v=1c7f288e">
+<link rel="prefetch" href="/about"><link rel="prefetch" href="/studio"><link rel="prefetch" href="/sessions"><link rel="prefetch" href="/who-its-for"><link rel="prefetch" href="/faq"><link rel="prefetch" href="/contact">
 </head>
 <body class="locked">
 <script>
@@ -29,7 +30,7 @@
   if (to) { location.replace(to); return; }
   var nt = (performance.getEntriesByType("navigation")[0] || {}).type, inside = document.referrer.indexOf(location.origin + "/") === 0 && nt !== "reload", seen = 0;
   try { seen = sessionStorage.getItem("in"); sessionStorage.setItem("in", 1); } catch (e) {}
-  if (inside || (nt === "back_forward" && seen) || (location.hash && location.hash !== "#top")) { document.body.classList.remove("locked"); document.write('<style>.splash{display:none!important}</style>'); }
+  if (inside || (nt === "back_forward" && seen) || (location.hash && location.hash !== "#top")) { document.body.classList.remove("locked"); document.body.classList.add("back"); document.write('<style>.splash{display:none!important}</style>'); }
 })();
 </script>
 <!-- ═══ SPLASH ═══ -->
@@ -53,7 +54,7 @@
 <main id="top">
 <!-- ═══ HERO ═══ -->
 <header class="hero" id="hero">
-  <div class="bg"><!-- PHOTO SLOTS: phones and tablets show her own Cadillac. Computers need a WIDE photo: img/hero-wide.jpg is STOCK (Pexels 25599824), save a wide photo of her studio over it. --><picture><source media="(min-aspect-ratio:11/10)" srcset="img/hero-wide.jpg"><img class="bgv" src="img/cadillac.jpg" alt="" fetchpriority="high" onload="this.classList.add('playing')"></picture></div>
+  <div class="bg"><!-- PHOTO SLOTS: one scene, two crops: img/hero-tall.jpg (phones, upright tablets) and img/hero-wide.jpg (computers). STOCK (Pexels 25599824): save photos of her whole studio over both. --><picture><source media="(min-aspect-ratio:11/10)" srcset="img/hero-wide.jpg"><img class="bgv" src="img/hero-tall.jpg" alt="" fetchpriority="high" onload="this.classList.add('playing')"></picture></div>
   <div class="wrap">
     <div>
       <span class="eyebrow">Private Pilates · Spring City, PA</span>
@@ -84,7 +85,7 @@
     </figure>
     <div class="story">
       <h2 class="sr">Jolene Smith</h2>
-      <p class="first lit" id="abq">I've been doing Pilates for over 25 years, and I still love it.</p>
+      <p class="first lit" id="abq" aria-label="I've been doing Pilates for over 25 years, and I still love it."><span class="wd" aria-hidden="true">I've</span> <span class="wd" aria-hidden="true">been</span> <span class="wd" aria-hidden="true">doing</span> <span class="wd" aria-hidden="true">Pilates</span> <span class="wd" aria-hidden="true">for</span> <span class="wd" aria-hidden="true">over</span> <span class="wd" aria-hidden="true">25</span> <span class="wd" aria-hidden="true">years,</span> <span class="wd" aria-hidden="true">and</span> <span class="wd" aria-hidden="true">I</span> <span class="wd hl" aria-hidden="true">still</span> <span class="wd hl" aria-hidden="true">love</span> <span class="wd hl" aria-hidden="true">it.</span></p>
       <p class="rv d1">To me, Pilates is about moving well in everyday life, whether that's carrying groceries, playing with your kids or getting up off the floor with ease. Good form matters, and so does enjoying yourself.</p>
       <a class="btn more rv d2" style="z-index:0" href="/about">More about Jolene <span class="arr">→</span></a>
     </div>
@@ -118,26 +119,34 @@
   </div>
 </section>
 
-<!-- ═══ HOME: a door to the Who It's For page ═══ -->
+<!-- ═══ HOME: doors to the Who It's For page. Each photo opens that page with its own panel already open.
+     PHOTO SLOTS: the same img/for-*.jpg files as that page. ═══ -->
 <section class="who" id="for-you">
   <div class="wrap">
-    <div class="head"><span class="eyebrow rv">Who it's for</span><h2 class="rv d1">Which one <i>sounds like you?</i></h2>
-    <p class="lead rv d2">New to Pilates, golfers, expecting or a new mom, working around an injury, and more.</p></div>
-    <div class="next rv"><a class="btn" href="/who-its-for">Find yours <span class="arr">→</span></a></div>
+    <h2 class="rv">Which one <i>sounds like you?</i></h2>
+    <div class="mo">
+      <a class="rv" href="/who-its-for#new"><img src="img/for-1.jpg" alt="" loading="lazy" style="object-position:62% 40%"><span>New to Pilates</span></a>
+      <a class="rv" href="/who-its-for#age"><img src="img/for-2.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span>Moving well with age</span></a>
+      <a class="rv" href="/who-its-for#golf"><img src="img/for-golf.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span>Golfers</span></a>
+      <a class="rv" href="/who-its-for#injury"><img src="img/for-4.jpg" alt="" loading="lazy" style="object-position:55% 40%"><span>Working around an injury</span></a>
+      <a class="rv" href="/who-its-for#expecting"><img src="img/for-expecting.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span>Expecting or a new mom</span></a>
+      <a class="rv" href="/who-its-for#practicing"><img src="img/for-6.jpg" alt="" loading="lazy" style="object-position:60% 50%"><span>Already practicing</span></a>
+    </div>
   </div>
 </section>
 
-<!-- ═══ WAYS TO GET STARTED: both are set up by message, not online booking (Jolene 2026-12-28) ═══ -->
+<!-- ═══ WAYS TO GET STARTED: both are set up by message, not online booking (Jolene 2026-12-28).
+     PHOTO SLOT: img/circle.jpg, her own photo ═══ -->
 <section class="ws" id="start">
   <div class="wrap">
-    <div class="head">
-      <span class="eyebrow rv">New clients</span>
-      <h2 class="rv d1">Ways to <i>get started</i></h2>
-      <p class="lead rv d2">Message Jolene to set up either one, by text or at <a href="mailto:hello@tendpilates.com">hello@tendpilates.com</a>.</p>
-    </div>
-    <div class="ws-l rv">
-      <div><h3>Meet <i>&amp; greet</i></h3><p>15 minutes · Free</p><a class="btn" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27d%20like%20to%20set%20up%20a%20free%2015-minute%20meet%20%26%20greet.">Text Jolene</a></div>
-      <div><h3>Equipment <i>Intro</i></h3><p>45 minutes · $50</p><a class="btn" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20a%20new%20client%20and%20I%27d%20like%20to%20set%20up%20an%20Equipment%20Intro.">Text Jolene</a></div>
+    <div class="wc rv">
+      <figure><img src="img/circle.jpg" alt="A Pilates ring on the Cadillac at Tend Pilates" width="900" height="1600" loading="lazy"></figure>
+      <div class="wt">
+        <h2>New here? <i>Start small.</i></h2>
+        <a class="wo" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27d%20like%20to%20set%20up%20a%20free%2015-minute%20meet%20%26%20greet."><b>Meet <i>&amp; greet</i></b><span>15 minutes, free</span><em>Text to set it up <span class="arr">→</span></em></a>
+        <a class="wo" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20a%20new%20client%20and%20I%27d%20like%20to%20set%20up%20an%20Equipment%20Intro."><b>Equipment <i>Intro</i></b><span>45 minutes, $50</span><em>Text to set it up <span class="arr">→</span></em></a>
+        <p>Rather email? <a href="mailto:hello@tendpilates.com">hello@tendpilates.com</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -174,6 +183,6 @@
   </div>
   <p class="fine">© <span id="yr"></span> Tend Pilates · Private Pilates in Spring City, PA</p>
 </footer>
-<script src="/site.js?v=1b4dcf02"></script>
+<script src="/site.js?v=0613569c"></script>
 </body>
 </html>

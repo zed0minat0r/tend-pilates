@@ -22,7 +22,7 @@ for name, (url, title, desc, parts) in PAGES.items():
     links = "".join(f'<a href="{u}"{cur(u)}>{t}</a>' for u, t in MENU)
     mlinks = "".join(f'<a href="{u}" style="--i:{i}"{cur(u)}>{t}</a>' for i, (u, t) in enumerate(MENU))
     home = name == "index"
-    head = rd("head.html").replace("{{TITLE}}", title).replace("{{DESC}}", desc).replace("{{JSONLD}}", rd("jsonld.html") if home else "").replace("{{CSS}}", h(css))
+    head = rd("head.html").replace("{{TITLE}}", title).replace("{{DESC}}", desc).replace("{{JSONLD}}", rd("jsonld.html") if home else "").replace("{{CSS}}", h(css)).replace("{{PREFETCH}}", "".join(f'<link rel="prefetch" href="{u}">' for u, _ in MENU if u != url))
     nav = f'''<nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="mark" href="/">Tend <i>Pilates</i></a>
@@ -33,7 +33,6 @@ for name, (url, title, desc, parts) in PAGES.items():
 <div class="menu" id="menu">{mlinks}{BOOK}</div>
 '''
     body = "\n".join(rd(p + ".html") for p in parts.split())
-    if name == "sessions": body = body.replace('class="ws"', 'class="ws solo"')
-    top = '<body class="locked">\n' + rd("home-top.html") + rd("splash.html") if home else "<body>\n"
+    top = '<body class="locked">\n' + rd("home-top.html") + rd("splash.html") if home else '<body class="inner">\n'
     open(os.path.join(R, name + ".html"), "w", encoding="utf-8").write(head + top + nav + '<main id="top">\n' + body + "</main>\n\n" + rd("footer.html") + f'<script src="/site.js?v={h(js)}"></script>\n</body>\n</html>\n')
 print("built", ", ".join(PAGES))

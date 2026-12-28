@@ -55,7 +55,7 @@ const EQUIP = [
   if(document.getElementById("tabs")){ const tabs=document.getElementById("tabs"), pics=document.getElementById("pics"), txt=document.getElementById("txt"), num=document.getElementById("num");
   EQUIP.forEach((e,i)=>{
     const im=new Image(); im.src=e.img; im.alt=e.alt; im.loading="lazy"; if(e.pos) im.style.objectPosition=e.pos; pics.appendChild(im);
-    const bt=document.createElement("button"); bt.type="button"; bt.role="tab"; bt.textContent=e.k; bt.addEventListener("click",()=>{show(i);hold=Date.now()}); tabs.appendChild(bt);
+    tabs.children[i].addEventListener("click",()=>{show(i);hold=Date.now()});   // the tabs themselves are in equipment.html, same order as EQUIP
   });
   let cur=-1, hold=0;
   const words=e=>`<span class="kicker">${e.kicker}</span><h3>${e.k}</h3><p>${e.p}</p><div class="chips">${e.good.map(g=>`<span>${g}</span>`).join("")}</div>`;
@@ -138,8 +138,6 @@ const EQUIP = [
 (function(){
   var pics = [].slice.call(document.querySelectorAll('.ab-pics [data-par]')), q = document.getElementById('abq');
   if (!q) return;
-  var words = q.textContent.trim().split(/\s+/); q.setAttribute('aria-label', q.textContent.trim());
-  q.innerHTML = words.map(function(w){ return '<span class="wd' + (/love|it\.$|still/.test(w) ? ' hl' : '') + '" aria-hidden="true">' + w + '</span>'; }).join(' ');
   var wd = [].slice.call(q.querySelectorAll('.wd')), raf = 0;
   function upd(){ raf = 0; var vh = window.innerHeight;
     pics.forEach(function(el){ var r = el.parentNode.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return; var k = (r.top + r.height / 2 - vh / 2); el.style.transform = 'translate3d(0,' + (k * parseFloat(el.dataset.par)).toFixed(1) + 'px,0)'; });
@@ -155,6 +153,8 @@ const EQUIP = [
 (function(){
   var L = document.getElementById('fyl'); if (!L) return;
   var it = [].slice.call(L.children), nav = document.querySelector('.nav');
+  var want = ['new', 'age', 'golf', 'injury', 'expecting', 'practicing'].indexOf(location.hash.slice(1));   // came from one of the photos on Home
+  if (want >= 0) it.forEach(function(li, j){ li.classList.toggle('on', j === want); li.querySelector('.fy-t').setAttribute('aria-expanded', j === want); });
   var o = it.map(function(li){ return li.classList.contains('on') ? 1 : 0; }), v = o.map(function(){ return 0; }), cur = o.indexOf(1);
   var K = 8.5, raf = 0, last = 0, y = null, yv = 0, yTo = 0, top0 = 0, sh = 0, g = 0, ah = 0;
   function fit(){ var h = 0; it.forEach(function(li){ var b = li.querySelector('.fy-b'); h = Math.max(h, b.offsetTop + b.offsetHeight); }); L.style.setProperty('--ah', h + 'px'); }   // tallest one sets the size
@@ -188,6 +188,7 @@ const EQUIP = [
   var w = 0; function size(){ if (innerWidth !== w){ w = innerWidth; fit(); } }
   paint();   // take over from the stylesheet now, or the first tap would jump open for one frame
   size(); addEventListener('resize', size); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  if (want >= 0) scrollTo(0, (innerWidth < 900 ? it[want] : L).getBoundingClientRect().top + scrollY - nav.offsetHeight - 14);
 })();
 
 /* Phone menu, and a tap on the page you are already on glides to the top instead of reloading it */
@@ -227,4 +228,10 @@ var FORM_KEY = "";
   }
   wire('cf', 'cfm', 'New message', function(g){ return g('message') + '\n\n' + g('name') + '\n' + g('email') + '\nEmail list: ' + (g('list') ? 'yes please' : 'no'); }, 'Thank you. Your message is on its way to Jolene.');
   wire('lf', 'lfm', 'Email list', function(g){ return 'Hi Jolene, please add me to your email list: ' + g('email'); }, 'Thank you. Jolene has your email.');
+})();
+
+/* The map loads quietly once the page has settled, so opening the page and the first scroll stay smooth */
+(function(){ var m = document.querySelector('iframe[data-src]'); if (!m) return;
+  function go(){ if (m.src) return; m.src = m.dataset.src; }
+  if (document.readyState === 'complete') setTimeout(go, 700); else addEventListener('load', function(){ setTimeout(go, 700); });
 })();
