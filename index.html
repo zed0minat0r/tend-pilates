@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tend Pilates · Private Pilates in Spring City, PA</title>
-<meta name="description" content="Private 1:1 Pilates in Spring City, PA with Jolene Smith: reformer, Cadillac, spine corrector and mat sessions, one client at a time. Minutes from Phoenixville. Book a session.">
+<meta name="description" content="Private 1:1 Pilates in Spring City, PA with Jolene Smith: reformer, Cadillac, chair, spine corrector and mat sessions, one client at a time. Minutes from Phoenixville. Book a session.">
 <meta name="theme-color" content="#F6F1EA">
 <meta property="og:title" content="Tend Pilates · Private Pilates in Spring City, PA">
-<meta property="og:description" content="Private 1:1 Pilates with Jolene Smith. Reformer, Cadillac, spine corrector and mat.">
+<meta property="og:description" content="Private 1:1 Pilates with Jolene Smith. Reformer, Cadillac, chair, spine corrector and mat.">
 <meta property="og:image" content="img/jolene.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237E8C6F'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='32' text-anchor='middle' fill='%23F6F1EA'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ExerciseGym","name":"Tend Pilates","description":"Private 1:1 Pilates sessions on the reformer, Cadillac, spine corrector and mat with Jolene Smith, Peak Pilates certified instructor.",
+{"@context":"https://schema.org","@type":"ExerciseGym","name":"Tend Pilates","description":"Private 1:1 Pilates sessions on the reformer, Cadillac, chair, spine corrector and mat with Jolene Smith, Peak Pilates certified instructor.",
  "founder":{"@type":"Person","name":"Jolene Smith"},"telephone":"+1-610-316-8242","email":"hello@tendpilates.com",
  "url":"https://tendpilates.com","image":"img/jolene.jpg","sameAs":["https://www.instagram.com/pilatesbyjolene/"],
  "address":{"@type":"PostalAddress","streetAddress":"156 Barton Drive","addressLocality":"Spring City","addressRegion":"PA","addressCountry":"US"},
@@ -166,7 +166,7 @@ video.bgv.playing{opacity:1}
 .about h2{margin:1rem 0 1.6rem}
 .about p{color:var(--ink-2)}
 .about p.first::first-letter{font-family:var(--display);float:left;font-size:4.6rem;line-height:.82;padding:.06em .12em 0 0;color:var(--sage-2)}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:2.4rem;border-top:1px solid var(--line);padding-top:2rem}
+.stats{display:grid;text-align:center;gap:1.2rem;margin-top:2.4rem;border-top:1px solid var(--line);padding-top:2rem}
 .stats b{display:block;font-family:var(--display);font-weight:300;font-size:clamp(3rem,7vw,4.4rem);line-height:1;color:var(--ink)}
 .stats span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
 .about p.first{font-family:var(--display);font-size:clamp(1.45rem,3.6vw,1.8rem);line-height:1.35;color:var(--ink);margin:0 0 1.2rem}
@@ -276,17 +276,22 @@ video.bgv.playing{opacity:1}
 .step .sp{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:20px;margin:.3rem 0 1rem;box-shadow:0 26px 44px -30px rgba(47,52,42,.6);transform:scale(.95);opacity:.7;transition:transform .9s var(--ease),opacity .9s ease}
 .step.lit .sp{transform:none;opacity:1}
 .step>div:last-child{width:min(84vw,30rem)}
+/* ── WAYS TO GET STARTED: two plain columns with a hairline between, stacked on a phone ── */
+.ws{background:var(--card);padding-top:0}
+.ws .lead a{text-underline-offset:4px}
+.ws-l{display:grid;grid-template-columns:1fr 1fr;max-width:820px;margin:0 auto;text-align:center}
+.ws-l>div{display:grid;justify-items:center;gap:1rem;padding:.6rem 1.5rem}
+.ws-l>div+div{border-left:1px solid var(--line)}
+.ws-l h3{font-size:clamp(1.9rem,3.4vw,2.5rem)}
+.ws-l p{margin:0;color:var(--ink-2)}
+.ws-l .btn{z-index:0}
+@media(max-width:640px){.ws-l{grid-template-columns:1fr;width:84vw}.ws-l>div{padding:1.8rem 0}.ws-l>div:first-child{padding-top:0}.ws-l>div+div{border-left:0;border-top:1px solid var(--line);padding-bottom:0}}
+
 /* ── BOOK ── */
 .book .box{max-width:880px;margin:0 auto;border-radius:26px;background:var(--card);border:1px solid var(--line);padding:clamp(1.4rem,4vw,2.6rem);box-shadow:0 30px 60px -40px rgba(47,52,42,.45)}
-#ot-embed{min-height:340px;border-radius:8px;display:grid}
-#ot-embed .placeholder{border:1.5px dashed rgba(126,140,111,.55);border-radius:8px;display:grid;place-items:center;text-align:center;padding:2.4rem 1.4rem;gap:.9rem;
-  background:repeating-linear-gradient(135deg,rgba(126,140,111,.04) 0 14px,transparent 14px 28px)}
-#ot-embed .placeholder .cal{width:64px;height:64px;color:var(--sage-2);animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-#ot-embed .placeholder p{margin:0;color:var(--ink-2);max-width:30rem}
-#ot-embed .placeholder{border:0;background:none;padding:0 0 1.4rem}
-#ot-embed .bookpic{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%;border-radius:18px;margin-bottom:.6rem}
-#ot-embed .sched{font-size:.86rem;color:var(--sage-2);text-underline-offset:5px;min-height:var(--tap);display:inline-flex;align-items:center}
+.bk{display:grid;place-items:center;text-align:center;gap:.9rem;padding-bottom:1.4rem}
+.bk p{margin:0;color:var(--ink-2);max-width:30rem}
+.bk .bookpic{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%;border-radius:18px;margin-bottom:.6rem}
 .book .alt{text-align:center;margin-top:1.6rem;font-size:.92rem;color:var(--ink-2)}
 
 /* ── FAQ: the animated cards from noymi-cleaning ── */
@@ -313,13 +318,6 @@ details.faq .ans li{position:relative;padding-left:1.5rem;font-size:.94rem;color
 details.faq .ans li::before{content:"";position:absolute;left:0;top:.5em;width:.8rem;height:.45rem;border-left:2px solid var(--sage-2);border-bottom:2px solid var(--sage-2);transform:rotate(-45deg)}
 @media(max-width:600px){details.faq .ans-in{padding-left:1.3rem}}
 
-
-/* ── DRIFT: an endless, slow row of studio photographs ── */
-.drift{overflow:hidden;padding:0 0 5rem;margin-top:-3rem;background:var(--paper-2)}
-.drift .dt{display:flex;gap:.8rem;width:max-content;animation:drift 40s linear infinite}   /* Matt: "takes a while to start moving" */
-.drift:hover .dt{animation-play-state:paused}
-.drift img{height:clamp(200px,30vw,320px);width:clamp(160px,24vw,260px);border-radius:18px;object-fit:cover;flex:none}
-@keyframes drift{to{transform:translateX(-50%)}}
 
 /* ── QUOTE BAND: full-bleed window light with a slow parallax ── */
 .band{min-height:78vh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;padding:7rem 0}
@@ -445,8 +443,6 @@ section{padding:4.6rem 0}
 .card h3{font-size:1.3rem;margin-bottom:.35rem}
 @media(max-width:560px){.cards{grid-template-columns:repeat(2,1fr)}.card p{display:none}.card .n{display:none}}
 .steps{gap:1.6rem}
-.drift{padding-bottom:3.4rem}
-.drift img{height:clamp(170px,24vw,260px);width:clamp(140px,19vw,210px)}
 @media(max-width:700px){.postcard{aspect-ratio:1}}
 .mapframe{height:280px}
 footer{padding-top:2.4rem!important;padding-bottom:2.2rem!important}
@@ -509,7 +505,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
   .fy-b h3{font-size:1.85rem}
   .fy-b p{font-size:.98rem}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.postcard img{transform:none}.drift .dt{animation:none}.rv{opacity:1;transform:none}.hero h1 .w>span{transform:none}.portrait{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.postcard img{transform:none}.rv{opacity:1;transform:none}.hero h1 .w>span{transform:none}.portrait{opacity:1;transform:none}}
 </style>
 </head>
 <body class="locked">
@@ -532,7 +528,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
     <a class="mark" href="#top">Tend <i>Pilates</i></a>
     <div class="links">
       <a href="#about">Jolene</a><a href="#pilates">Why Pilates</a><a href="#sessions">Sessions</a><a href="#why">Why private</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
-      <a class="btn solid" href="#book">Book</a>
+      <a class="btn solid" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book</a>
     </div>
   </div>
 </nav>
@@ -547,7 +543,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
       <h1 aria-label="Breathe. Move. Feel at home in your body."><span class="w"><span>Breathe.</span></span> <span class="w"><span>Move.</span></span> <span class="w"><span><i>Feel at home</i></span></span> <span class="w"><span><i>in your body.</i></span></span></h1>
       <p class="lead">Step into a cozy, well-equipped studio in Spring City, where every session is one-on-one and made just for you. An hour to focus, tune in and give your body the attention it deserves.<span class="come">Come as you are.</span></p>
       <div class="ctas">
-        <a class="btn solid" href="#book">Book a session <span class="arr">→</span></a>
+        <a class="btn solid" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book a session <span class="arr">→</span></a>
         <a class="btn ghost" href="#about">Meet Jolene</a>
       </div>
     </div>
@@ -556,8 +552,8 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 </header>
 
 <div class="ticker" aria-hidden="true"><div class="t">
-  <span>Reformer</span><span>Cadillac</span><span>Spine corrector</span><span>Mat</span><span>One client at a time</span><span>Spring City, PA</span>
-  <span>Reformer</span><span>Cadillac</span><span>Spine corrector</span><span>Mat</span><span>One client at a time</span><span>Spring City, PA</span>
+  <span>Reformer</span><span>Cadillac</span><span>Chair</span><span>Spine corrector</span><span>Mat</span><span>One client at a time</span><span>Spring City, PA</span>
+  <span>Reformer</span><span>Cadillac</span><span>Chair</span><span>Spine corrector</span><span>Mat</span><span>One client at a time</span><span>Spring City, PA</span>
 </div></div>
 
 <!-- ═══ ABOUT ═══ -->
@@ -577,7 +573,6 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
       <p class="sign rv d2"><i>Jolene</i></p>
       <div class="stats rv d3">
         <div><b data-count="25">25</b><span>Years practicing Pilates</span></div>
-        <div><b data-count="20" data-plus="1">20+</b><span>Years teaching mindful movement</span></div>
       </div>
     </div>
   </div>
@@ -616,17 +611,6 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
   </div>
 </section>
 
-
-<!-- ═══ INSIDE THE STUDIO: a slow, endless drift of photographs ═══ -->
-<!-- PHOTO SLOTS "studio row": four photos, all HERS (from tendpilates.com). Add more by adding <img> lines here;
-     to swap one, save the new photo over the same file name in img/. -->
-<div class="drift" aria-label="Inside the studio">
-  <div class="dt" id="drift">
-    <img src="img/cadillac.jpg" alt="The Cadillac at Tend Pilates" style="object-position:50% 30%">
-    <img src="img/chair.jpg" alt="The Pilates chair at Tend Pilates">
-    <img src="img/circle.jpg" alt="A magic circle resting on the Cadillac at Tend Pilates" style="object-position:50% 62%">
-  </div>
-</div>
 
 <!-- ═══ FIRST SESSION ═══ -->
 <section id="first">
@@ -679,7 +663,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
 
 <!-- ═══ WHO IT IS FOR ═══ -->
 <!-- Jolene 2026-12-27: likes how innerprac.com lets you pick the group that sounds like you. All six stay in view; tapping one opens it.
-     PHOTO SLOTS: img/for-1.jpg to for-6.jpg (16:10). STOCK (Pexels), not Jolene or her clients: save hers over the same names. -->
+     PHOTO SLOTS: img/for-*.jpg (16:10). STOCK (Pexels), not Jolene or her clients: save hers over the same names. -->
 <section class="fy" id="for-you">
   <div class="wrap">
     <div class="head">
@@ -692,43 +676,58 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
         <div class="fy-im"><img src="img/for-1.jpg" alt="An instructor guiding a client through her first roll-back" loading="lazy"></div>
         <button class="fy-t" type="button" aria-expanded="true" aria-controls="fy1"><span>New to Pilates</span></button>
         <div class="fy-b" id="fy1"><h3>New to <i>Pilates</i></h3><p>No experience needed. Your first session starts with a conversation, then a few simple movements.</p><ul><li>Learn each movement at your own pace</li><li>Try the equipment with Jolene beside you</li><li>Leave with a plan that is yours</li></ul>
-          <div class="fy-c"><a class="btn" href="#book">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28New%20to%20Pilates%29">Text Jolene</a></div></div>
+          <div class="fy-c"><a class="btn" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28New%20to%20Pilates%29">Text Jolene</a></div></div>
       </li>
       <li style="--sy:.35;--sx:0px">
         <div class="fy-im"><img src="img/for-2.jpg" alt="Two women working on balance together" loading="lazy"></div>
         <button class="fy-t" type="button" aria-expanded="false" aria-controls="fy2"><span>Moving well with age</span></button>
         <div class="fy-b" id="fy2"><h3>Moving well <i>with age</i></h3><p>Low-impact work for everyday life, like carrying groceries or getting up off the floor with ease.</p><ul><li>Practice balance and control</li><li>Work on strength and mobility</li><li>Adapted to what your body can do</li></ul>
-          <div class="fy-c"><a class="btn" href="#book">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28Moving%20well%20with%20age%29">Text Jolene</a></div></div>
+          <div class="fy-c"><a class="btn" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28Moving%20well%20with%20age%29">Text Jolene</a></div></div>
       </li>
       <li style="--sy:.3;--sx:-60px">
-        <div class="fy-im"><img src="img/for-3.jpg" alt="A standing lunge on the reformer, arms reaching up" loading="lazy"></div>
-        <button class="fy-t" type="button" aria-expanded="false" aria-controls="fy3"><span>Stronger and taller</span></button>
-        <div class="fy-b" id="fy3"><h3>Stronger <i>and taller</i></h3><p>Deep core work that supports everything you do, with close attention to good form.</p><ul><li>Strength from the inside out</li><li>Posture and alignment</li><li>More ease when you move</li></ul>
-          <div class="fy-c"><a class="btn" href="#book">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28Stronger%20and%20taller%29">Text Jolene</a></div></div>
+        <div class="fy-im"><img src="img/for-golf.jpg" alt="A golfer at the top of her follow-through" loading="lazy"></div>
+        <button class="fy-t" type="button" aria-expanded="false" aria-controls="fy3"><span>Golfers</span></button>
+        <div class="fy-b" id="fy3"><h3>Golfers</h3><p>Pilates with your golf game in mind.</p><ul><li>Work on rotation, balance and control</li><li>Taught by a certified Golf Pilates instructor</li></ul>
+          <div class="fy-c"><a class="btn" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20Pilates%20for%20golf.">Text Jolene</a></div></div>
       </li>
       <li style="--sy:.2;--sx:-40px">
         <div class="fy-im"><img src="img/for-4.jpg" alt="An instructor supporting a client seated on the reformer" loading="lazy"></div>
         <button class="fy-t" type="button" aria-expanded="false" aria-controls="fy4"><span>Working around an injury</span></button>
         <div class="fy-b" id="fy4"><h3>Working around <i>an injury</i></h3><p>Tell Jolene about past injuries and current limits, and the work is shaped around them.</p><ul><li>Springs can support you or challenge you</li><li>Every repetition is watched</li><li>Under a doctor's care? Ask them first</li></ul>
-          <div class="fy-c"><a class="btn" href="#book">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28Working%20around%20an%20injury%29">Text Jolene</a></div></div>
+          <div class="fy-c"><a class="btn" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28Working%20around%20an%20injury%29">Text Jolene</a></div></div>
       </li>
       <li style="--sy:.35;--sx:20px">
-        <div class="fy-im"><img src="img/for-5.jpg" alt="A mother on a mat with her young daughter" loading="lazy"></div>
-        <button class="fy-t" type="button" aria-expanded="false" aria-controls="fy5"><span>Busy parents</span></button>
-        <div class="fy-b" id="fy5"><h3>Busy <i>parents</i></h3><p>Jolene is a mom too. This is time to focus, tune in and give your body some attention.</p><ul><li>An appointment that is just for you</li><li>Strength for lifting, carrying and playing</li><li>No class to keep up with</li></ul>
-          <div class="fy-c"><a class="btn" href="#book">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28Busy%20parents%29">Text Jolene</a></div></div>
+        <div class="fy-im"><img src="img/for-expecting.jpg" alt="An instructor guiding an expecting client through a kneeling stretch" loading="lazy"></div>
+        <button class="fy-t" type="button" aria-expanded="false" aria-controls="fy5"><span>Expecting or a new mom</span></button>
+        <div class="fy-b" id="fy5"><h3>Expecting <i>or a new mom</i></h3><p>Prenatal: gentle, one-on-one sessions that change as your body does and help prepare your body for birth.</p><ul><li>Postnatal clients welcome from six weeks, with your provider's okay</li><li>Bring your baby, if they're not crawling yet</li></ul>
+          <div class="fy-c"><a class="btn" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20prenatal%20or%20postnatal%20sessions.">Text Jolene</a></div></div>
       </li>
       <li style="--sy:.55;--sx:-95px">
         <div class="fy-im"><img src="img/for-6.jpg" alt="A kneeling back bend on the Cadillac springs" loading="lazy"></div>
         <button class="fy-t" type="button" aria-expanded="false" aria-controls="fy6"><span>Already practicing</span></button>
         <div class="fy-b" id="fy6"><h3>Already <i>practicing</i></h3><p>Experienced students go further here, and still at their own pace.</p><ul><li>The full studio to work with</li><li>Eyes on your form the whole time</li><li>Each session builds on the one before</li></ul>
-          <div class="fy-c"><a class="btn" href="#book">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28Already%20practicing%29">Text Jolene</a></div></div>
+          <div class="fy-c"><a class="btn" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book a session <span class="arr">→</span></a><a class="ask" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20interested%20in%20a%20private%20session.%20%28Already%20practicing%29">Text Jolene</a></div></div>
       </li>
     </ul>
   </div>
 </section>
 
-<!-- ═══ BOOK: OfferingTree goes here ═══ -->
+<!-- ═══ WAYS TO GET STARTED: both are set up by message, not online booking (Jolene 2026-12-28) ═══ -->
+<section class="ws" id="start">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv">New clients</span>
+      <h2 class="rv d1">Ways to <i>get started</i></h2>
+      <p class="lead rv d2">Message Jolene to set up either one, by text or at <a href="mailto:hello@tendpilates.com">hello@tendpilates.com</a>.</p>
+    </div>
+    <div class="ws-l rv">
+      <div><h3>Meet <i>&amp; greet</i></h3><p>15 minutes · Free</p><a class="btn" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27d%20like%20to%20set%20up%20a%20free%2015-minute%20meet%20%26%20greet.">Text Jolene</a></div>
+      <div><h3>Equipment <i>Intro</i></h3><p>45 minutes · $50</p><a class="btn" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20a%20new%20client%20and%20I%27d%20like%20to%20set%20up%20an%20Equipment%20Intro.">Text Jolene</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOK: every "Book a session" button opens her Punchpass page (tendpilates.punchpass.com) ═══ -->
 <section class="book" id="book">
   <div class="wrap">
     <div class="head">
@@ -737,18 +736,13 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
       <p class="lead rv d2">See open times and book your private session online.</p>
     </div>
     <div class="box rv">
-      <!-- ▼▼ PASTE THE OFFERINGTREE EMBED SNIPPET INSIDE THIS DIV (replace the placeholder block) ▼▼ -->
-      <div id="ot-embed">
-        <div class="placeholder">
-          <!-- PHOTO SLOT: her own studio photo (the Cadillac). Save a new one over img/cadillac.jpg, or point this at another file. -->
-          <img class="bookpic" src="img/cadillac.jpg" alt="Inside the Tend Pilates studio" loading="lazy">
-          <h3 style="font-size:1.7rem">Online booking</h3>
-          <p>Booking opens on Jolene's OfferingTree page, where you can see her open times and reserve your session.</p>
-          <a class="btn solid" id="otBtn" href="#" target="_blank" rel="noopener">Book a session <span class="arr">→</span></a>
-          <a class="sched" id="otSched" href="#" target="_blank" rel="noopener">See the full schedule</a>
-        </div>
+      <div class="bk">
+        <!-- PHOTO SLOT: her own studio photo (the Cadillac). Save a new one over img/cadillac.jpg, or point this at another file. -->
+        <img class="bookpic" src="img/cadillac.jpg" alt="Inside the Tend Pilates studio" loading="lazy">
+        <h3 style="font-size:1.7rem">Online booking</h3>
+        <p>See Jolene's open times and reserve your session.</p>
+        <a class="btn solid" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book a session <span class="arr">→</span></a>
       </div>
-      <!-- ▲▲ end of embed area ▲▲ -->
     </div>
   </div>
 </section>
@@ -815,7 +809,7 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
   <div class="fgrid">
     <div class="fcol fbrand">
       <p class="mark">Tend <i>Pilates</i></p>
-      <p>Private 1:1 Pilates with Jolene Smith: reformer, Cadillac, spine corrector and mat, one client at a time. Over 25 years of practice, 20+ years teaching mindful movement. Peak Pilates certified.</p>
+      <p>Private 1:1 Pilates with Jolene Smith: reformer, Cadillac, chair, spine corrector and mat, one client at a time. Over 25 years of practice. Peak Pilates certified.</p>
     </div>
     <div class="fcol">
       <span class="fh">Studio</span>
@@ -828,19 +822,13 @@ footer .fine{margin-top:2.6rem!important;padding-top:1.4rem;border-top:1px solid
     </div>
     <div class="fcol">
       <span class="fh">Explore</span>
-      <p class="flinks"><a href="#about">Meet Jolene</a><a href="#pilates">Why Pilates</a><a href="#sessions">Sessions</a><a href="#why">Why private</a><a href="#book">Book a session</a></p>
+      <p class="flinks"><a href="#about">Meet Jolene</a><a href="#pilates">Why Pilates</a><a href="#sessions">Sessions</a><a href="#why">Why private</a><a href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book a session</a></p>
     </div>
   </div>
   <p class="fine">© <span id="yr"></span> Tend Pilates · Private Pilates in Spring City, PA</p>
 </footer>
 
 <script>
-/* BOOKING: Jolene's own OfferingTree links (the same ones her Book a Session buttons use on tendpilates.com).
-   If tendpilates.com is ever pointed at THIS site, these two links must change to her offeringtree.com address.
-   To embed the live schedule instead, paste her OfferingTree snippet inside <div id="ot-embed"> above. */
-const OFFERINGTREE_URL = "https://www.tendpilates.com/offerings/private-pilates-session";
-const OFFERINGTREE_SCHEDULE = "https://www.tendpilates.com/schedule";
-
 /* Equipment explorer content.
    PHOTO SLOTS: reformer.jpg and cadillac.jpg are HERS (from tendpilates.com). spine.jpg and mat.jpg are real
    STOCK photos (Pexels, not her studio): save her photo over the same file name in img/ and it appears. "pos" picks which part of a
@@ -852,6 +840,9 @@ const EQUIP = [
   {k:"Cadillac", img:"img/cadillac.jpg", pos:"50% 33%", alt:"The Cadillac at Tend Pilates, with its trapeze and push-through bar", kicker:"Support and stretch",
    p:"A raised table inside a frame of bars and springs. It can assist a movement you are not ready to do alone, or add resistance when you are, which makes it a favourite for rehab and deep stretching.",
    good:["Mobility","Spinal articulation","Rehab friendly","Flexibility"]},
+  {k:"Chair", img:"img/chair.jpg", pos:"50% 38%", alt:"The Pilates chair at Tend Pilates", kicker:"Small but mighty",
+   p:"A compact seat with a pedal on springs that you press with your hands or feet. Working seated, standing or lying down, you build strength and balance in positions close to everyday life.",
+   good:["Leg strength","Balance","Core control","Stability"]},
   {k:"Spine corrector", img:"img/spine.jpg?v=2", pos:"16% 50%", alt:"A side bend over a Pilates spine corrector", kicker:"Shape for the spine",
    p:"A curved, padded arc that supports the back through extension and side bending. It opens the chest, frees the spine and strengthens the muscles that hold good posture.",
    good:["Posture","Back extension","Chest opening","Core"]},
@@ -869,18 +860,10 @@ const EQUIP = [
   if(location.hash && location.hash!=="#top") enter();
   document.getElementById("yr").textContent=new Date().getFullYear();
 
-  // booking fallback button
-  const b=document.getElementById("otBtn");
-  const sc=document.getElementById("otSched"); if(OFFERINGTREE_SCHEDULE) sc.href=OFFERINGTREE_SCHEDULE; else sc.remove();
-  if(OFFERINGTREE_URL){ b.href=OFFERINGTREE_URL; } else { b.href="tel:+16103168242"; b.removeAttribute("target"); b.innerHTML='Call to book <span class="arr">→</span>'; }
-
   // reveal on scroll
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.15,rootMargin:"0px 0px -6% 0px"});
   document.querySelectorAll(".rv,.portrait,.card,.postcard").forEach(el=>io.observe(el));
 
-  // drift: duplicate the row so the loop has no seam
-  const dt=document.getElementById("drift"), dn=dt.children.length; dt.innerHTML=dt.innerHTML.repeat(4);   // two identical halves, wide enough for a desktop
-  [...dt.querySelectorAll("img")].slice(dn).forEach(im=>{im.alt="";im.setAttribute("aria-hidden","true")});
   // quote band parallax, gentle
   const band=document.querySelector(".band"), bimg=band.querySelector(".bandimg");
   const par=()=>{ const r=band.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;

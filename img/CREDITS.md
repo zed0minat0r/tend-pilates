@@ -3,10 +3,9 @@ No AI-generated images remain on the site (removed 2026-12-13).
 
 HERS (pulled from her own site, tendpilates.com, 2026-12-13):
   jolene.jpg    About portrait. Slot is meant for a photo of Jolene in her studio when she sends one.
-  cadillac.jpg  Sessions > Cadillac tab, studio photo row, Visit the studio card.
-  reformer.jpg  Sessions > Reformer tab, studio photo row, beside the FAQ.
-  chair.jpg     Studio photo row.
-  circle.jpg    Studio photo row, behind the Joseph Pilates quote.
+  cadillac.jpg  Sessions > Cadillac tab, booking, Visit the studio card.
+  chair.jpg     Sessions > Chair tab, beside the FAQ.
+  circle.jpg    Behind the Joseph Pilates quote.
 
 STOCK (Pexels, free licence; real photos but NOT Jolene, her clients or her studio). Replace with hers:
   spine.jpg     Sessions > Spine corrector tab   (Pexels photo 9288130)
@@ -19,7 +18,7 @@ STOCK (Pexels, free licence; real photos but NOT Jolene, her clients or her stud
   vid/intro.mp4, vid/intro-w.mp4, intro.jpg      Intro and hero footage (Pexels video 6111100)
   for-1.jpg     Who comes here, new to Pilates   (Pexels photo 8769171)
   for-2.jpg     Who comes here, with age         (Pexels photo 8374560)
-  for-3.jpg     Who comes here, stronger         (Pexels photo 5473899)
+  for-golf.jpg       Who comes here, golfers      (Pexels photo 39659355)
   for-4.jpg     Who comes here, injury           (Pexels photo 6111616)
-  for-5.jpg     Who comes here, busy parents     (Pexels photo 8307440)
+  for-expecting.jpg  Who comes here, expecting   (Pexels photo 7055680)
   for-6.jpg     Who comes here, practicing       (Pexels photo 1103201)
