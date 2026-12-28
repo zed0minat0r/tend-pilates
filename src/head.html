@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta name="theme-color" content="#FAF7F0">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:image" content="https://tend-pilates.vercel.app/img/jolene.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230D1B14'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='32' text-anchor='middle' fill='%23FAF7F0'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+{{JSONLD}}<script>
+/* Intro/hero footage: choose the tall or wide cut as soon as the <video> is parsed. There is deliberately NO poster and no
+   still under it: the screen opens on solid green with the wordmark and the footage fades up once it is really playing
+   (Matt 2026-12-14: a still under the video made "an awkward skip"; "why can't you just make it start out smoothly"). */
+var BGV_TALL = innerWidth < innerHeight * 1.1;
+function BGV(){ var vs = document.getElementsByTagName("video"), v = vs[vs.length - 1]; v.muted = true; v.src = BGV_TALL ? "vid/intro.mp4?v=6" : "vid/intro-w.mp4?v=6"; }
+</script>
+<link rel="stylesheet" href="/site.css?v={{CSS}}">
+<link rel="prefetch" href="/about"><link rel="prefetch" href="/sessions">
+</head>

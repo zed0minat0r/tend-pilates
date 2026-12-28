@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Private Pilates Sessions · Tend Pilates, Spring City PA</title>
+<meta name="description" content="One-on-one Pilates on the reformer, Cadillac, chair, spine corrector and mat. What to expect at your first session and how to book.">
+<meta name="theme-color" content="#FAF7F0">
+<meta property="og:title" content="Private Pilates Sessions · Tend Pilates, Spring City PA">
+<meta property="og:description" content="One-on-one Pilates on the reformer, Cadillac, chair, spine corrector and mat. What to expect at your first session and how to book.">
+<meta property="og:image" content="https://tend-pilates.vercel.app/img/jolene.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230D1B14'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='32' text-anchor='middle' fill='%23FAF7F0'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Intro/hero footage: choose the tall or wide cut as soon as the <video> is parsed. There is deliberately NO poster and no
+   still under it: the screen opens on solid green with the wordmark and the footage fades up once it is really playing
+   (Matt 2026-12-14: a still under the video made "an awkward skip"; "why can't you just make it start out smoothly"). */
+var BGV_TALL = innerWidth < innerHeight * 1.1;
+function BGV(){ var vs = document.getElementsByTagName("video"), v = vs[vs.length - 1]; v.muted = true; v.src = BGV_TALL ? "vid/intro.mp4?v=6" : "vid/intro-w.mp4?v=6"; }
+</script>
+<link rel="stylesheet" href="/site.css?v=d6d14854">
+<link rel="prefetch" href="/about"><link rel="prefetch" href="/sessions">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="/">Tend <i>Pilates</i></a>
+    <div class="links"><a href="/">Home</a><a href="/about">About</a><a href="/sessions" aria-current="page">Sessions</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a class="btn solid" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book</a></div>
+    <div class="right"><a class="btn solid" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book</a><button class="mb" id="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+  </div>
+</nav>
+<div class="menu" id="menu"><a href="/" style="--i:0">Home</a><a href="/about" style="--i:1">About</a><a href="/sessions" style="--i:2" aria-current="page">Sessions</a><a href="/faq" style="--i:3">FAQ</a><a href="/contact" style="--i:4">Contact</a><a class="btn solid" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book</a></div>
+<main id="top">
+<!-- ═══ SESSIONS: equipment explorer ═══ -->
+<section class="explore" id="sessions">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv">Private sessions</span>
+      <h1 class="pt rv d1">The full <i>studio</i>, just for you</h1>
+      <p class="lead rv d2">A private session can use any apparatus in the room. Tap through to see what each one does.</p>
+    </div>
+    <div class="tabs rv" role="tablist" id="tabs"></div>
+    <div class="stage rv d1">
+      <div class="pics" id="pics"><span class="num" id="num">01</span></div>
+      <div class="txt" id="txt"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY PRIVATE ═══ -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv">Why private 1:1</span>
+      <h2 class="rv d1">Nothing is <i>generic</i> here</h2>
+      <p class="lead rv d2">No group class, no one to keep up with. Every minute is built around you.</p>
+    </div>
+    <!-- PHOTO SLOT: img/private.jpg. STOCK (Pexels photo 18074999), not Jolene: save a photo of her with a client over the same name. -->
+    <div class="one rv">
+      <img src="img/private.jpg?v=2" alt="An instructor guiding one client through an exercise on the Pilates chair" loading="lazy">
+      <div class="one-in">
+        <span class="one-k">One teacher &middot; one client</span>
+        <p class="one-line" id="oneLine" aria-live="off">Jolene watches every repetition, so nothing goes unnoticed.</p>
+        <div class="one-ticks" id="oneTicks"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FIRST SESSION ═══ -->
+<section id="first">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv">New to the studio</span>
+      <h2 class="rv d1">Your <i>first</i> session</h2>
+      <p class="lead rv d2">No experience needed. Here is what to expect the first time you come in.</p>
+    </div>
+    <!-- PHOTO SLOTS: img/step-1.jpg to step-3.jpg and why-4.jpg, one per step. STOCK (Mixkit / Pexels), not Jolene: save hers over the same names. -->
+    <div class="steps" id="steps">
+      <div class="fill" id="fill"></div>
+      <div class="step"><div class="dot">1</div><div><img class="sp" src="img/step-1.jpg" alt="An instructor talking a client through what to expect" loading="lazy" style="object-position:50% 40%"><h3>A conversation first</h3><p>We talk about your goals, any injuries or past surgeries, and how your body feels day to day.</p></div></div>
+      <div class="step"><div class="dot">2</div><div><img class="sp" src="img/step-2.jpg" alt="A simple arm movement on the reformer" loading="lazy" style="object-position:50% 30%"><h3>Movement assessment</h3><p>A few simple movements show how you breathe, stand and move, so the work starts where you are.</p></div></div>
+      <div class="step"><div class="dot">3</div><div><img class="sp" src="img/step-3.jpg" alt="Hands in the reformer straps" loading="lazy" style="object-position:40% 50%"><h3>Meet the equipment</h3><p>You try the reformer and the other apparatus with Jolene guiding every spring setting and position.</p></div></div>
+      <div class="step"><div class="dot">4</div><div><img class="sp" src="img/why-4.jpg" alt="A calm seated stretch on the reformer" loading="lazy" style="object-position:40% 45%"><h3>A plan that is yours</h3><p>You leave with a sense of what your sessions will focus on and how often to come.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WAYS TO GET STARTED: both are set up by message, not online booking (Jolene 2026-12-28) ═══ -->
+<section class="ws solo" id="start">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv">New clients</span>
+      <h2 class="rv d1">Ways to <i>get started</i></h2>
+      <p class="lead rv d2">Message Jolene to set up either one, by text or at <a href="mailto:hello@tendpilates.com">hello@tendpilates.com</a>.</p>
+    </div>
+    <div class="ws-l rv">
+      <div><h3>Meet <i>&amp; greet</i></h3><p>15 minutes · Free</p><a class="btn" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27d%20like%20to%20set%20up%20a%20free%2015-minute%20meet%20%26%20greet.">Text Jolene</a></div>
+      <div><h3>Equipment <i>Intro</i></h3><p>45 minutes · $50</p><a class="btn" href="sms:+16103168242?&amp;body=Hi%20Jolene%2C%20I%27m%20a%20new%20client%20and%20I%27d%20like%20to%20set%20up%20an%20Equipment%20Intro.">Text Jolene</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOK: every "Book a session" button opens her Punchpass page (tendpilates.punchpass.com) ═══ -->
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv">Book a session</span>
+      <h2 class="rv d1">Find your <i>time</i></h2>
+      <p class="lead rv d2">See open times and book your private session online.</p>
+    </div>
+    <div class="box rv">
+      <div class="bk">
+        <!-- PHOTO SLOT: her own studio photo (the Cadillac). Save a new one over img/cadillac.jpg, or point this at another file. -->
+        <img class="bookpic" src="img/cadillac.jpg" alt="Inside the Tend Pilates studio" loading="lazy">
+        <h3 style="font-size:1.7rem">Online booking</h3>
+        <p>See Jolene's open times and reserve your session.</p>
+        <a class="btn solid" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book a session <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div class="fcol fbrand">
+      <p class="mark">Tend <i>Pilates</i></p>
+      <p>Private 1:1 Pilates with Jolene Smith: reformer, Cadillac, chair, spine corrector and mat, one client at a time. Over 25 years of practice. Peak Pilates certified.</p>
+    </div>
+    <div class="fcol">
+      <span class="fh">Studio</span>
+      <p><a href="https://maps.google.com/?q=156+Barton+Drive,+Spring+City,+PA" target="_blank" rel="noopener">156 Barton Drive<br>Spring City, PA</a></p>
+      <p class="small">Serving Spring City, Phoenixville &amp; Royersford</p>
+    </div>
+    <div class="fcol">
+      <span class="fh">Contact</span>
+      <p><a href="tel:+16103168242">610-316-8242</a><br><a href="mailto:hello@tendpilates.com">hello@tendpilates.com</a><br><a href="https://www.instagram.com/pilatesbyjolene/" target="_blank" rel="noopener">@pilatesbyjolene</a></p>
+    </div>
+    <div class="fcol">
+      <span class="fh">Explore</span>
+      <p class="flinks"><a href="/">Home</a><a href="/about">About</a><a href="/sessions">Sessions</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a href="/contact#list">Email list</a><a href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book a session</a></p>
+    </div>
+  </div>
+  <p class="fine">© <span id="yr"></span> Tend Pilates · Private Pilates in Spring City, PA</p>
+</footer>
+<script src="/site.js?v=4366932b"></script>
+</body>
+</html>
