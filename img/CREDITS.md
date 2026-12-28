@@ -5,7 +5,7 @@ HERS (pulled from her own site, tendpilates.com, 2026-12-13):
   jolene.jpg    About portrait. Slot is meant for a photo of Jolene in her studio when she sends one.
   cadillac.jpg  Sessions > Cadillac tab, booking, Visit the studio card.
   chair.jpg     Sessions > Chair tab, beside the FAQ.
-  circle.jpg    Behind the Joseph Pilates quote.
+  circle.jpg    Not used right now (tall photo, was too zoomed in behind the quote).
 
 STOCK (Pexels, free licence; real photos but NOT Jolene, her clients or her studio). Replace with hers:
   spine.jpg     Sessions > Spine corrector tab   (Pexels photo 9288130)
@@ -22,3 +22,4 @@ STOCK (Pexels, free licence; real photos but NOT Jolene, her clients or her stud
   for-4.jpg     Who comes here, injury           (Pexels photo 6111616)
   for-expecting.jpg  Who comes here, expecting   (Pexels photo 7055680)
   for-6.jpg     Who comes here, practicing       (Pexels photo 1103201)
+  quote.jpg     Behind the Joseph Pilates quote  (Pexels photo 36833353)
