@@ -1,20 +1,20 @@
-<!-- ═══ VISIT: a postcard of the studio, address set large, round actions, the map framed below
-     (Matt 2026-10-24: "super generic... make this extremely attractive and modern") ═══ -->
+<!-- ═══ CONTACT: form (settings: FORM_KEY in src/site.js), quick ways to reach her, map ═══ -->
 <section class="visit" id="contact">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow rv">Visit the studio</span>
-      <h1 class="pt rv d1">Come <i>see</i> us</h1>
+      <span class="eyebrow rv">Contact me</span>
+      <h1 class="pt rv d1">Say <i>hello</i></h1>
+      <p class="lead rv d2">Questions, a meet &amp; greet, or finding a time. Send a note and Jolene will write back.</p>
     </div>
-    <div class="postcard rv">
-      <!-- PHOTO SLOT: her own photo (the Cadillac in her studio) -->
-      <img src="img/cadillac.jpg" alt="The Cadillac in the Tend Pilates studio" loading="lazy" style="object-position:50% 28%">
-      <div class="pc-in">
-        <span class="pc-k">The studio</span>
-        <p class="pc-addr">156 Barton Drive<br><i>Spring City, PA</i></p>
-        <a class="btn pc-go" href="https://maps.google.com/?q=156+Barton+Drive,+Spring+City,+PA" target="_blank" rel="noopener">Get directions <span class="arr">→</span></a>
-      </div>
-    </div>
+    <form class="cf rv" id="cf">
+      <label><span>Your name</span><input name="name" autocomplete="name" required></label>
+      <label><span>Your email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+      <label class="full"><span>Your message</span><textarea name="message" rows="5" required></textarea></label>
+      <label class="ck full"><input type="checkbox" name="list"><span>Add me to the email list too</span></label>
+      <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn solid full" type="submit">Send to Jolene</button>
+      <p class="lf-m full" id="cfm" role="status"></p>
+    </form>
     <div class="acts">
       <a class="act rv" href="tel:+16103168242"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><b>Call</b><small>610-316-8242</small></a>
       <a class="act rv d1" href="sms:+16103168242"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>Text</b><small>Quick questions</small></a>
@@ -24,6 +24,6 @@
     <div class="mapframe rv">
       <iframe title="Map to Tend Pilates, 156 Barton Drive, Spring City, PA" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s156+Barton+Drive,+Spring+City,+PA!6i15"></iframe>
     </div>
-    <p class="near rv">Minutes from Phoenixville &amp; Royersford</p>
+    <p class="near rv">156 Barton Drive, Spring City, PA</p>
   </div>
 </section>

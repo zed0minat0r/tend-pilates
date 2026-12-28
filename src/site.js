@@ -199,20 +199,34 @@ const EQUIP = [
   b.addEventListener('click', function(){ set(!m.classList.contains('open')); });
   ['touchmove', 'wheel'].forEach(function(ev){ m.addEventListener(ev, function(e){ if (m.scrollHeight <= m.clientHeight) e.preventDefault(); }, { passive: false }); });   // the page behind stays put
   addEventListener('keydown', function(e){ if (e.key === 'Escape' && m.classList.contains('open')){ set(false); b.focus(); } });
-  addEventListener('resize', function(){ if (innerWidth > 820) set(false); });
+  addEventListener('resize', function(){ if (innerWidth > 980) set(false); });
   addEventListener('pageshow', function(e){ if (e.persisted) set(false); });
   [].forEach.call(document.querySelectorAll('.nav a[href^="/"],.menu a[href^="/"],footer a[href^="/"]'), function(a){
     a.addEventListener('click', function(e){ if (a.hash || a.pathname !== location.pathname || e.metaKey || e.ctrlKey) return; e.preventDefault(); set(false); scrollTo({ top: 0, behavior: 'smooth' }); });
   });
 })();
 
-/* EMAIL LIST. LIST_URL is the sign-up address of Jolene's mailing list service (Mailchimp or similar), the field it expects is LIST_FIELD.
-   Until it is filled in, the form opens a ready-written email to Jolene, so a sign-up is never lost and nobody is told they joined when they did not. */
-var LIST_URL = "", LIST_FIELD = "EMAIL";
+/* CONTACT FORM AND EMAIL LIST. FORM_KEY is a free access key from web3forms.com. It must be created with hello@tendpilates.com, because
+   messages go to whichever address made the key. With a key, both forms send straight to that inbox. Without one they open a ready-written
+   email instead, so nobody is ever told a message was sent when it was not. */
+var FORM_KEY = "";
 (function(){
-  var f = document.getElementById('lf'); if (!f) return; var i = f.querySelector('input'), msg = document.getElementById('lfm');
-  if (LIST_URL){ f.action = LIST_URL; f.method = 'post'; f.target = '_blank'; i.name = LIST_FIELD; return; }
-  f.addEventListener('submit', function(e){ e.preventDefault();
-    location.href = 'mailto:hello@tendpilates.com?subject=' + encodeURIComponent('Email list') + '&body=' + encodeURIComponent('Hi Jolene, please add me to your email list: ' + i.value.trim());
-    msg.textContent = 'Your email app should open with a note to Jolene. Press send to join.'; });
+  function wire(id, note, subject, text, done){
+    var f = document.getElementById(id), msg = document.getElementById(note); if (!f) return; var b = f.querySelector('button');
+    f.addEventListener('submit', function(e){ e.preventDefault();
+      var d = new FormData(f), g = function(k){ return (d.get(k) || '').toString().trim(); }, body = text(g);
+      if (g('botcheck')) return;
+      if (!FORM_KEY){
+        location.href = 'mailto:hello@tendpilates.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        msg.textContent = 'Your email app should open with this ready to go. Press send there to finish.'; return; }
+      var ac = new AbortController(), t = setTimeout(function(){ ac.abort(); }, 15000); b.disabled = true; msg.textContent = 'Sending...';
+      fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: FORM_KEY, subject: subject + ' (Tend Pilates website)', from_name: 'Tend Pilates website', name: g('name'), email: g('email'), replyto: g('email'), message: body }) })
+        .then(function(r){ return r.json(); }).then(function(r){ if (!r.success) throw 0; f.reset(); msg.textContent = done; })
+        .catch(function(){ msg.textContent = 'That did not go through. Please text 610-316-8242 or email hello@tendpilates.com.'; })
+        .then(function(){ clearTimeout(t); b.disabled = false; });
+    });
+  }
+  wire('cf', 'cfm', 'New message', function(g){ return g('message') + '\n\n' + g('name') + '\n' + g('email') + '\nEmail list: ' + (g('list') ? 'yes please' : 'no'); }, 'Thank you. Your message is on its way to Jolene.');
+  wire('lf', 'lfm', 'Email list', function(g){ return 'Hi Jolene, please add me to your email list: ' + g('email'); }, 'Thank you. Jolene has your email.');
 })();

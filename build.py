@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Builds the five pages from src/. Edit src/, run `python3 build.py`, commit everything. Never edit the root .html files by hand."""
+"""Builds the pages from src/. Edit src/, run `python3 build.py`, commit everything. Never edit the root .html files by hand."""
 import hashlib, os
 R = os.path.dirname(os.path.abspath(__file__)); rd = lambda n: open(os.path.join(R, "src", n), encoding="utf-8").read()
 BOOK = '<a class="btn solid" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book</a>'
-MENU = [("/", "Home"), ("/about", "About"), ("/sessions", "Sessions"), ("/faq", "FAQ"), ("/contact", "Contact")]
+MENU = [("/", "Home"), ("/about", "About"), ("/studio", "Studio"), ("/sessions", "Sessions"), ("/who-its-for", "Who It's For"), ("/faq", "FAQ"), ("/contact", "Contact")]
 PAGES = {
  "index": ("/", "Tend Pilates · Private Pilates in Spring City, PA", "Private 1:1 Pilates in Spring City, PA with Jolene Smith: reformer, Cadillac, chair, spine corrector and mat sessions, one client at a time. Minutes from Phoenixville. Book a session.",
-   "hero home-about why-pilates quote for-you start list"),
+   "hero home-about why-pilates quote home-who start list"),
  "about": ("/about", "About Jolene Smith · Tend Pilates", "Meet Jolene Smith, owner of Tend Pilates in Spring City, PA. Over 25 years practicing Pilates, Peak Pilates certified, certified Golf Pilates instructor.", "about trainings"),
- "sessions": ("/sessions", "Private Pilates Sessions · Tend Pilates, Spring City PA", "One-on-one Pilates on the reformer, Cadillac, chair, spine corrector and mat. What to expect at your first session and how to book.", "equipment why-private first start book"),
+ "sessions": ("/sessions", "Private Pilates Sessions · Tend Pilates, Spring City PA", "One-on-one Pilates with Jolene Smith in Spring City, PA. What to expect at your first session and how to book.", "why-private first start book"),
+ "studio": ("/studio", "The Studio · Tend Pilates, Spring City PA", "Inside Tend Pilates: a private studio in Spring City, PA with a reformer, Cadillac, chair, spine corrector and mat, used by one client at a time.", "equipment find-us"),
+ "who-its-for": ("/who-its-for", "Who It's For · Tend Pilates, Spring City PA", "Private Pilates for beginners, golfers, expecting and new moms, older adults, people working around an injury and experienced students.", "for-you start"),
  "faq": ("/faq", "Questions · Tend Pilates, Spring City PA", "What to wear, where the studio is, and whether you need experience before your first private Pilates session with Jolene.", "faq"),
- "contact": ("/contact", "Contact and Directions · Tend Pilates, Spring City PA", "Visit Tend Pilates at 156 Barton Drive, Spring City, PA. Call or text 610-316-8242, or join the email list.", "visit list"),
+ "contact": ("/contact", "Contact and Directions · Tend Pilates, Spring City PA", "Visit Tend Pilates at 156 Barton Drive, Spring City, PA. Send Jolene a message, or call or text 610-316-8242.", "visit"),
 }
 h = lambda t: hashlib.md5(t.encode()).hexdigest()[:8]
 css, js = rd("site.css"), rd("site.js")

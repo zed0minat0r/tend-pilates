@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Studio · Tend Pilates, Spring City PA</title>
+<meta name="description" content="Inside Tend Pilates: a private studio in Spring City, PA with a reformer, Cadillac, chair, spine corrector and mat, used by one client at a time.">
+<meta name="theme-color" content="#FAF7F0">
+<meta property="og:title" content="The Studio · Tend Pilates, Spring City PA">
+<meta property="og:description" content="Inside Tend Pilates: a private studio in Spring City, PA with a reformer, Cadillac, chair, spine corrector and mat, used by one client at a time.">
+<meta property="og:image" content="https://tend-pilates.vercel.app/img/jolene.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230D1B14'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='32' text-anchor='middle' fill='%23FAF7F0'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Intro/hero footage: choose the tall or wide cut as soon as the <video> is parsed. There is deliberately NO poster and no
+   still under it: the screen opens on solid green with the wordmark and the footage fades up once it is really playing
+   (Matt 2026-12-14: a still under the video made "an awkward skip"; "why can't you just make it start out smoothly"). */
+var BGV_TALL = innerWidth < innerHeight * 1.1;
+function BGV(){ var vs = document.getElementsByTagName("video"), v = vs[vs.length - 1]; v.muted = true; v.src = BGV_TALL ? "vid/intro.mp4?v=6" : "vid/intro-w.mp4?v=6"; }
+</script>
+<link rel="stylesheet" href="/site.css?v=a00f17de">
+<link rel="prefetch" href="/about"><link rel="prefetch" href="/sessions">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="/">Tend <i>Pilates</i></a>
+    <div class="links"><a href="/">Home</a><a href="/about">About</a><a href="/studio" aria-current="page">Studio</a><a href="/sessions">Sessions</a><a href="/who-its-for">Who It's For</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a class="btn solid" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book</a></div>
+    <div class="right"><a class="btn solid" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book</a><button class="mb" id="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+  </div>
+</nav>
+<div class="menu" id="menu"><a href="/" style="--i:0">Home</a><a href="/about" style="--i:1">About</a><a href="/studio" style="--i:2" aria-current="page">Studio</a><a href="/sessions" style="--i:3">Sessions</a><a href="/who-its-for" style="--i:4">Who It's For</a><a href="/faq" style="--i:5">FAQ</a><a href="/contact" style="--i:6">Contact</a><a class="btn solid" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book</a></div>
+<main id="top">
+<!-- ═══ SESSIONS: equipment explorer ═══ -->
+<section class="explore" id="sessions">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv">The studio</span>
+      <h1 class="pt rv d1">The full <i>studio</i>, just for you</h1>
+      <p class="lead rv d2">A private session can use anything in the room. Tap through to see what each one does.</p>
+    </div>
+    <div class="tabs rv" role="tablist" id="tabs"></div>
+    <div class="stage rv d1">
+      <div class="pics" id="pics"><span class="num" id="num">01</span></div>
+      <div class="txt" id="txt"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STUDIO: where it is ═══ -->
+<section class="visit" id="find-us">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow rv">Find us</span><h2 class="rv d1">Come <i>see</i> the studio</h2></div>
+    <div class="postcard rv">
+      <!-- PHOTO SLOT: her own photo (the Cadillac in her studio) -->
+      <img src="img/cadillac.jpg" alt="The Cadillac in the Tend Pilates studio" loading="lazy" style="object-position:50% 28%">
+      <div class="pc-in">
+        <span class="pc-k">The studio</span>
+        <p class="pc-addr">156 Barton Drive<br><i>Spring City, PA</i></p>
+        <a class="btn pc-go" href="https://maps.google.com/?q=156+Barton+Drive,+Spring+City,+PA" target="_blank" rel="noopener">Get directions <span class="arr">→</span></a>
+      </div>
+    </div>
+    <div class="next rv"><a class="btn solid" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book a session <span class="arr">→</span></a><a class="btn" href="/sessions">See the sessions</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div class="fcol fbrand">
+      <p class="mark">Tend <i>Pilates</i></p>
+      <p>Private 1:1 Pilates with Jolene Smith: reformer, Cadillac, chair, spine corrector and mat, one client at a time. Over 25 years of practice. Peak Pilates certified.</p>
+    </div>
+    <div class="fcol">
+      <span class="fh">Studio</span>
+      <p><a href="https://maps.google.com/?q=156+Barton+Drive,+Spring+City,+PA" target="_blank" rel="noopener">156 Barton Drive<br>Spring City, PA</a></p>
+      <p class="small">Serving Spring City, Phoenixville &amp; Royersford</p>
+    </div>
+    <div class="fcol">
+      <span class="fh">Contact</span>
+      <p><a href="tel:+16103168242">610-316-8242</a><br><a href="mailto:hello@tendpilates.com">hello@tendpilates.com</a><br><a href="https://www.instagram.com/pilatesbyjolene/" target="_blank" rel="noopener">@pilatesbyjolene</a></p>
+    </div>
+    <div class="fcol">
+      <span class="fh">Explore</span>
+      <p class="flinks"><a href="/">Home</a><a href="/about">About</a><a href="/studio">Studio</a><a href="/sessions">Sessions</a><a href="/who-its-for">Who It's For</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a href="/#list">Email list</a><a href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book a session</a></p>
+    </div>
+  </div>
+  <p class="fine">© <span id="yr"></span> Tend Pilates · Private Pilates in Spring City, PA</p>
+</footer>
+<script src="/site.js?v=b6a5a68a"></script>
+</body>
+</html>
