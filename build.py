@@ -5,7 +5,7 @@ R = os.path.dirname(os.path.abspath(__file__)); rd = lambda n: open(os.path.join
 BOOK = '<a class="btn solid" href="https://tendpilates.punchpass.com/" target="_blank" rel="noopener">Book</a>'
 MENU = [("/", "Home"), ("/about", "About"), ("/studio", "Studio"), ("/sessions", "Sessions"), ("/who-its-for", "Who It's For"), ("/faq", "FAQ"), ("/contact", "Contact")]
 PAGES = {
- "index": ("/", "Tend Pilates · Private Pilates in Spring City, PA", "Private 1:1 Pilates in Spring City, PA with Jolene Smith: reformer, Cadillac, chair, spine corrector and mat sessions, one client at a time. Minutes from Phoenixville. Book a session.",
+ "index": ("/", "Tend Pilates · Private Pilates in Spring City, PA", "Private 1:1 Pilates in Spring City, PA with Jolene Smith: reformer, Cadillac, chair, spine corrector and mat sessions, one client at a time. Serving Royersford, Phoenixville, Chester Springs, Pottstown and beyond.",
    "hero home-about why-pilates quote home-who start list"),
  "about": ("/about", "About Jolene Smith · Tend Pilates", "Meet Jolene Smith, owner of Tend Pilates in Spring City, PA. Over 25 years practicing Pilates, Peak Pilates certified, certified Golf Pilates instructor.", "about trainings"),
  "sessions": ("/sessions", "Private Pilates Sessions · Tend Pilates, Spring City PA", "One-on-one Pilates with Jolene Smith in Spring City, PA. What to expect at your first session and how to book.", "why-private first start book"),
